@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Join EDEN | Eden Trips</title>
+<meta name="description" content="Join the EDEN list. Get first access to new trips, dates and an extra discount.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;700;800&amp;family=Roboto+Mono:wght@400;500&amp;family=Roboto+Flex:opsz,wght@8..144,400;8..144,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+body{ background:#000; }
+.su{ min-height:100vh; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); }
+.su-media{ position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding:28px 40px 44px; }
+.su-media .bg{ position:absolute; inset:0; background:url('img/hero-beach-walk.jpg') center 40%/cover; }
+.su-media .veil{ position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.8) 100%); }
+.su-media > *:not(.bg):not(.veil){ position:relative; z-index:2; }
+.su-logo img{ width:150px; height:auto; }
+.su-kick{ font-family:var(--mono); font-size:13px; letter-spacing:0.12em; color:var(--lime); }
+.su-media h1{ font-size:clamp(40px,4.6vw,68px); line-height:1.02; margin-top:14px; max-width:12ch; }
+.su-media h1 b{ font-weight:700; }
+.su-perks{ list-style:none; margin-top:28px; display:flex; flex-direction:column; gap:12px; }
+.su-perks li{ font-family:var(--flex); font-size:16px; color:rgba(255,255,255,0.92); display:flex; gap:12px; align-items:flex-start; }
+.su-perks li::before{ content:'✓'; color:var(--lime); font-weight:700; }
+
+.su-form-wrap{ display:flex; align-items:center; justify-content:center; padding:56px 40px; }
+.su-card{ width:100%; max-width:480px; }
+.su-card h2{ font-size:32px; }
+.su-card h2 b{ font-weight:700; }
+.su-card .sub{ font-family:var(--flex); font-size:15.5px; line-height:1.6; color:rgba(255,255,255,0.7); margin-top:10px; }
+.fld{ margin-top:18px; }
+.fld label{ display:block; font-family:var(--mono); font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.6); margin-bottom:8px; }
+.fld input,.fld select{ width:100%; font-family:var(--flex); font-size:16px; background:#0e0e0e; border:1px solid rgba(255,255,255,0.18); color:#fff; padding:13px 14px; outline:none; transition:border-color .2s; border-radius:0; }
+.fld input:focus,.fld select:focus{ border-color:var(--lime); }
+.fld select option{ background:#111; }
+.row2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.seg{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.seg input{ position:absolute; opacity:0; pointer-events:none; }
+.seg span{ display:block; text-align:center; font-family:var(--mono); font-size:13px; color:#fff; border:1px solid rgba(255,255,255,0.22); padding:11px 8px; cursor:pointer; transition:all .18s; }
+.seg input:checked + span{ background:var(--lime); border-color:var(--lime); color:#000; }
+.chk{ display:flex; gap:10px; align-items:flex-start; margin-top:20px; font-family:var(--flex); font-size:13px; line-height:1.5; color:rgba(255,255,255,0.65); }
+.chk input{ margin-top:3px; accent-color:var(--lime); }
+.chk a{ color:#fff; text-decoration:underline; }
+.su-card .btn{ width:100%; justify-content:center; margin-top:24px; font-size:16px; padding:13px 20px; }
+.err{ font-family:var(--mono); font-size:12px; color:#ff7a7a; margin-top:10px; display:none; }
+.fine{ font-family:var(--mono); font-size:11.5px; color:rgba(255,255,255,0.45); margin-top:14px; text-align:center; }
+
+.done{ display:none; }
+.done.on{ display:block; }
+.done .ok{ width:56px; height:56px; border-radius:50%; background:var(--lime); color:#000; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:700; }
+.done h2{ margin-top:22px; }
+.done .btns{ display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; }
+.done .btns .btn{ width:auto; margin-top:0; font-size:15px; }
+
+@media(max-width:900px){
+  .su{ grid-template-columns:1fr; }
+  .su-media{ min-height:auto; padding:22px 20px 32px; gap:60px; }
+  .su-form-wrap{ padding:40px 20px 56px; }
+}
+@media(max-width:480px){ .row2{ grid-template-columns:1fr; } }
+</style>
+<!-- Meta Pixel / GA4: paste base codes here. The form fires fbq('track','Lead') and gtag('event','generate_lead') on success if they exist. -->
+<link rel="icon" type="image/png" href="img/badge-eden.png">
+<script src="tracking.js"></script>
+</head>
+<body>
+
+<main class="su">
+  <section class="su-media">
+    <div class="bg"></div><div class="veil"></div>
+    <a class="su-logo" href="index.html" aria-label="Eden Trips"><img src="img/logo-eden.png" alt="EDEN"></a>
+    <div>
+      <div class="su-kick">JOIN THE LIST</div>
+      <h1>First access to every <b>encounter.</b></h1>
+      <ul class="su-perks">
+        <li>New trips and dates before they go public</li>
+        <li>An extra discount on your first trip</li>
+        <li>Private group options for you and your crew</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="su-form-wrap">
+    <div class="su-card">
+      <form id="suForm" novalidate>
+        <h2>Sign up. <b>Go further.</b></h2>
+        <p class="sub">Takes 30 seconds. We'll only write when there's something worth knowing.</p>
+
+        <div class="row2">
+          <div class="fld"><label for="fn">First name</label><input id="fn" name="first_name" autocomplete="given-name" required></div>
+          <div class="fld"><label for="ln">Last name</label><input id="ln" name="last_name" autocomplete="family-name"></div>
+        </div>
+        <div class="fld"><label for="em">Email</label><input id="em" type="email" name="email" autocomplete="email" required></div>
+        <div class="fld"><label for="ph">WhatsApp <span style="text-transform:none;opacity:.7;">(optional)</span></label><input id="ph" type="tel" name="phone" autocomplete="tel" placeholder="+1 555 000 0000"></div>
+        <div class="fld">
+          <label for="tr">Which trip calls you?</label>
+          <select id="tr" name="trip">
+            <option>Itamambuca, Brazil — Surf</option>
+            <option>Patagonia — Coming soon</option>
+            <option>Costa Rica — Coming soon</option>
+            <option selected>Not sure yet</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label>Travelling</label>
+          <div class="seg">
+            <label><input type="radio" name="group" value="Solo / couple" checked><span>Solo / couple</span></label>
+            <label><input type="radio" name="group" value="Private group"><span>With a group</span></label>
+          </div>
+        </div>
+
+        <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term">
+
+        <label class="chk"><input type="checkbox" name="consent" id="cs" required><span>I agree to receive emails from EDEN and accept the <a href="privacy-policy.html" target="_blank">Privacy Policy</a>. Unsubscribe anytime.</span></label>
+
+        <button type="submit" class="btn btn-lime">Join the list ↗</button>
+        <div class="err" id="err">Please add your name, a valid email and accept the policy.</div>
+        <p class="fine">No spam. Ever.</p>
+      </form>
+
+      <div class="done" id="done">
+        <div class="ok">✓</div>
+        <h2>You're <b>in.</b></h2>
+        <p class="sub">Check your inbox — your extra discount is on its way. Want to talk dates now?</p>
+        <div class="btns">
+          <a href="https://calendly.com/eden-trips-info/30min" target="_blank" rel="noopener" class="btn btn-lime">Book a call ↗</a>
+          <a href="trips.html" class="btn btn-outline">See our trips ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  // ===== KLAVIYO CONFIG =====
+  // 1) Klaviyo › Settings › API keys › "Public API Key / Site ID" (6 characters)
+  // 2) Klaviyo › Lists & Segments › your list › Settings › "List ID"
+  var KLAVIYO_PUBLIC_KEY = 'XTcJQQ';
+  var KLAVIYO_LIST_ID    = 'UYg88D';   // lista newsletter-web
+  var FALLBACK_EMAIL = 'info@eden-trips.com';
+
+  var f = document.getElementById('suForm'), done = document.getElementById('done'), err = document.getElementById('err');
+
+  // capture UTMs from the campaign URL
+  var q = new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if(q.get(k)) f[k].value = q.get(k); });
+  if (q.get('trip')) { [].forEach.call(f.trip.options, function(o){ if(o.text.toLowerCase().indexOf(q.get('trip').toLowerCase())===0) o.selected = true; }); }
+
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok = f.first_name.value.trim() && /\S+@\S+\.\S+/.test(f.email.value) && f.consent.checked;
+    err.style.display = ok ? 'none' : 'block';
+    if (!ok) return;
+
+    var data = {}; new FormData(f).forEach(function(v,k){ data[k] = v; });
+
+    function success(){
+      f.style.display = 'none'; done.classList.add('on');
+      if (window.fbq) fbq('track','Lead');
+      if (window.gtag) gtag('event','generate_lead',{ trip:data.trip });
+    }
+
+    if (KLAVIYO_PUBLIC_KEY && KLAVIYO_LIST_ID) {
+      var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
+      var payload = { data: { type: 'subscription', attributes: {
+        custom_source: 'EDEN signup page',
+        profile: { data: { type: 'profile', attributes: {
+          email: data.email,
+          first_name: data.first_name,
+          last_name: data.last_name || undefined,
+          properties: {
+            whatsapp: data.phone || '', trip_interest: data.trip, travelling: data.group,
+            utm_source: data.utm_source, utm_medium: data.utm_medium, utm_campaign: data.utm_campaign,
+            utm_content: data.utm_content, utm_term: data.utm_term, signup_page: location.href
+          }
+        } } }
+      }, relationships: { list: { data: { type: 'list', id: KLAVIYO_LIST_ID } } } } };
+      fetch('https://a.klaviyo.com/client/subscriptions/?company_id=' + encodeURIComponent(KLAVIYO_PUBLIC_KEY), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/vnd.api+json', 'Accept': 'application/vnd.api+json', 'revision': '2024-10-15' },
+        body: JSON.stringify(payload)
+      }).then(function(r){
+        if (r.ok || r.status === 202) { success(); }
+        else { btn.disabled = false; btn.textContent = 'Join the list ↗'; err.textContent = 'Something went wrong. Please try again.'; err.style.display = 'block'; }
+      }).catch(function(){ btn.disabled = false; btn.textContent = 'Join the list ↗'; err.textContent = 'Connection error. Please try again.'; err.style.display = 'block'; });
+    } else {
+      var body = Object.keys(data).map(function(k){ return k+': '+data[k]; }).join('\n');
+      window.open('mailto:'+FALLBACK_EMAIL+'?subject='+encodeURIComponent('New sign up — '+data.first_name)+'&body='+encodeURIComponent(body), '_self');
+      success();
+    }
+  });
+})();
+</script>
+</body>
+</html>

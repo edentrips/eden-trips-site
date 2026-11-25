@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Trips | Eden Trips</title>
+<meta name="description" content="Nature-based trips crafted to the last detail. Surf in Brazil, and new encounters coming soon in Patagonia and Costa Rica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;700;800&amp;family=Roboto+Mono:wght@400;500&amp;family=Roboto+Flex:opsz,wght@8..144,400;8..144,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* ---- HERO ---- */
+#hero{ height:640px; max-height:86vh; min-height:480px; display:flex; align-items:flex-end; }
+#hero .stage-bg{ background-image:url('img/coast-aerial.jpg'); background-position:center 50%; }
+#hero .stage-veil{ background:linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.15) 40%, rgba(0,0,0,0.78) 100%); }
+.h-in{ position:relative; z-index:10; width:100%; max-width:1400px; margin:0 auto; padding:0 35px 56px; display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap; }
+.h-lbl{ font-family:var(--mono); font-size:15px; color:var(--lime); }
+.h-in h1{ font-size:clamp(52px,8vw,118px); font-weight:400; margin-top:10px; }
+.h-in h1 b{ font-weight:700; }
+.h-sub{ font-family:var(--flex); font-size:16px; line-height:1.7; color:rgba(255,255,255,0.85); max-width:440px; }
+.h-stats{ display:flex; gap:34px; margin-top:22px; flex-wrap:wrap; }
+.h-stats div{ font-family:var(--mono); font-size:13px; color:rgba(255,255,255,0.65); }
+.h-stats b{ display:block; font-family:var(--disp); font-size:28px; font-weight:700; color:#fff; }
+
+/* ---- FINDER ---- */
+#finder{ position:sticky; top:0; z-index:40; background:rgba(0,0,0,0.92); backdrop-filter:blur(12px); border-bottom:var(--line); }
+.f-wrap{ max-width:1400px; margin:0 auto; padding:14px 35px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.f-wrap .q{ font-family:var(--mono); font-size:13px; color:rgba(255,255,255,0.55); margin-right:6px; white-space:nowrap; flex-shrink:0; }
+.chip{ font-family:var(--mono); font-size:13px; color:#fff; background:transparent; border:1px solid rgba(255,255,255,0.28); padding:7px 15px; border-radius:100px; cursor:pointer; transition:all .18s; white-space:nowrap; flex-shrink:0; }
+.chip:hover{ border-color:var(--lime); }
+.chip.on{ background:var(--lime); border-color:var(--lime); color:#000; }
+.f-count{ margin-left:auto; font-family:var(--mono); font-size:13px; color:rgba(255,255,255,0.55); }
+
+/* ---- TRIP CARDS ---- */
+#trips{ max-width:1400px; margin:0 auto; padding:56px 35px 40px; display:flex; flex-direction:column; gap:28px; }
+.trip{ display:grid; grid-template-columns:1.35fr 1fr; background:#0d0d0d; border:var(--line); min-height:560px; transition:border-color .3s; }
+.trip:nth-child(even){ grid-template-columns:1fr 1.35fr; }
+.trip:nth-child(even) .t-media{ order:2; }
+.trip:hover{ border-color:rgba(201,226,57,0.5); }
+.trip.hide{ display:none; }
+.t-media{ position:relative; overflow:hidden; min-height:420px; display:block; }
+.t-media .main{ position:absolute; inset:0; background-size:cover; background-position:center; transition:transform 1.1s cubic-bezier(.22,1,.36,1); }
+.trip:hover .t-media .main{ transform:scale(1.04); }
+.t-media .tags{ position:absolute; top:18px; left:18px; z-index:3; display:flex; gap:8px; flex-wrap:wrap; }
+.t-media .num{ position:absolute; top:18px; right:20px; z-index:3; font-family:var(--mono); font-size:13px; color:rgba(255,255,255,0.7); }
+.t-media .thumbs{ position:absolute; left:18px; bottom:18px; z-index:3; display:flex; gap:8px; }
+.t-media .thumbs i{ width:78px; height:58px; background-size:cover; background-position:center; border:2px solid rgba(255,255,255,0.85); }
+.t-media .ph-name{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--disp); font-weight:800; font-size:clamp(46px,6vw,92px); color:rgba(255,255,255,0.08); letter-spacing:-0.02em; }
+.t-media .ph-lbl{ position:absolute; left:18px; bottom:18px; z-index:3; }
+.t-body{ padding:clamp(30px,3.6vw,52px); display:flex; flex-direction:column; }
+.t-eyebrow{ font-family:var(--mono); font-size:14px; color:var(--lime); }
+.t-body h2{ font-size:clamp(38px,4.2vw,62px); font-weight:400; margin-top:12px; }
+.t-body h2 b{ font-weight:700; }
+.t-pitch{ font-family:var(--flex); font-size:15.5px; line-height:1.7; color:rgba(255,255,255,0.82); margin-top:18px; ; max-width:60ch}
+.t-facts{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:28px; border-top:var(--line); border-bottom:var(--line); }
+.t-facts div{ padding:16px 0; }
+.t-facts div + div{ padding-left:16px; border-left:var(--line); }
+.t-facts .k{ font-family:var(--mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(255,255,255,0.5); }
+.t-facts .v{ font-family:var(--disp); font-size:20px; font-weight:700; margin-top:6px; }
+.t-facts .v s{ font-family:var(--mono); font-size:13px; font-weight:400; color:rgba(255,255,255,0.45); margin-right:6px; }
+.t-incl{ display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+.t-ctas{ display:flex; align-items:center; gap:22px; margin-top:auto; padding-top:30px; flex-wrap:wrap; }
+.t-ctas .btn{ font-size:17px; }
+.t-urg{ font-family:var(--mono); font-size:13px; color:var(--lime); margin-top:14px; display:flex; align-items:center; gap:8px; }
+.t-urg .dot{ width:7px; height:7px; border-radius:50%; background:var(--lime); animation:pulse 2s infinite; }
+@keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.3} }
+
+/* coming soon */
+.trip.soon{ background:#070707; }
+.trip.soon .main{ filter:grayscale(1) brightness(0.32) contrast(1.1); }
+.trip.soon:hover{ border-color:rgba(255,255,255,0.3); }
+.trip.soon .t-body h2,.trip.soon .t-pitch{ color:rgba(255,255,255,0.55); }
+.trip.soon .t-eyebrow{ color:rgba(255,255,255,0.5); }
+.soon-stamp{ position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center; }
+.soon-stamp span{ font-family:var(--mono); font-size:13px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.75); border:1px dashed rgba(255,255,255,0.4); padding:12px 22px; }
+.notify{ display:flex; gap:8px; margin-top:auto; padding-top:30px; }
+.notify input{ flex:1; min-width:0; font-family:var(--mono); font-size:14px; background:transparent; border:none; border-bottom:1px solid rgba(255,255,255,0.35); color:#fff; padding:10px 2px; outline:none; }
+.notify input:focus{ border-color:var(--lime); }
+.notify button{ font-size:15px; }
+.notify-ok{ font-family:var(--mono); font-size:13px; color:var(--lime); margin-top:12px; display:none; }
+.soon-row{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.soon-row .trip,.soon-row .trip:nth-child(even){ grid-template-columns:1fr; min-height:0; }
+.soon-row .trip .t-media{ order:0; min-height:280px; }
+
+/* ---- VSL ---- */
+#vsl{ background:var(--brown); padding:90px 35px; }
+.v-wrap{ max-width:1200px; margin:0 auto; display:grid; grid-template-columns:0.8fr 1.2fr; gap:56px; align-items:center; }
+.v-copy .lbl{ font-family:var(--mono); font-size:15px; color:var(--lime); }
+.v-copy h2{ font-size:clamp(36px,4vw,58px); margin-top:14px; }
+.v-copy h2 b{ font-weight:700; }
+.v-copy p{ font-family:var(--flex); font-size:15.5px; line-height:1.75; color:rgba(255,255,255,0.86); margin-top:20px; ; max-width:60ch}
+.v-frame{ position:relative; aspect-ratio:16/9; overflow:hidden; background:#000; cursor:pointer; border:none; padding:0; width:100%; display:block; }
+.v-frame .poster{ position:absolute; inset:0; background:url('img/surfers-beach-misty.jpg') center/cover; transition:transform .9s cubic-bezier(.22,1,.36,1); }
+.v-frame:hover .poster{ transform:scale(1.04); }
+.v-frame::after{ content:''; position:absolute; inset:0; background:rgba(0,0,0,0.3); }
+.v-play{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:3; width:88px; height:88px; border-radius:50%; background:var(--lime); display:flex; align-items:center; justify-content:center; transition:transform .2s; }
+.v-frame:hover .v-play{ transform:translate(-50%,-50%) scale(1.08); }
+.v-play svg{ width:30px; height:30px; margin-left:5px; }
+.v-dur{ position:absolute; left:18px; bottom:16px; z-index:3; font-family:var(--mono); font-size:13px; color:#fff; }
+.v-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; z-index:5; }
+.v-note{ font-family:var(--mono); font-size:12px; color:rgba(255,255,255,0.6); margin-top:12px; }
+
+/* ---- HOW IT WORKS ---- */
+#how{ padding:100px 35px; }
+.how-wrap{ max-width:1400px; margin:0 auto; }
+.how-wrap h2{ font-size:clamp(34px,4vw,56px); }
+.steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:44px; border-top:var(--line); }
+.step{ padding:34px 30px 34px 0; }
+.step + .step{ padding-left:30px; border-left:var(--line); }
+.step .n{ font-family:var(--mono); font-size:14px; color:var(--lime); }
+.step h3{ font-size:28px; font-weight:700; margin-top:16px; }
+.step p{ font-family:var(--flex); font-size:15.5px; line-height:1.7; color:rgba(255,255,255,0.75); margin-top:12px; ; max-width:60ch}
+
+/* ---- WHY ---- */
+#why{ background:var(--lime); color:#000; padding:80px 35px; }
+.why-wrap{ max-width:1400px; margin:0 auto; display:grid; grid-template-columns:1fr 1.4fr; gap:56px; align-items:center; }
+.why-wrap h2{ font-size:clamp(34px,4vw,56px); }
+.why-wrap h2 b{ font-weight:700; }
+.why-grid{ display:grid; grid-template-columns:1fr 1fr; gap:26px 36px; }
+.why-grid h4{ font-family:var(--disp); font-size:21px; font-weight:700; }
+.why-grid p{ font-family:var(--mono); font-size:13.5px; line-height:1.65; margin-top:8px; color:rgba(0,0,0,0.75); }
+
+/* ---- FINAL CTA ---- */
+#final{ text-align:center; padding:110px 35px; }
+#final h2{ font-size:clamp(38px,5vw,74px); max-width:16ch; margin:0 auto; }
+#final h2 b{ font-weight:700; }
+#final p{ font-family:var(--mono); font-size:15px; color:rgba(255,255,255,0.75); margin-top:22px; }
+.final-ctas{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:34px; }
+
+/* ---- MOBILE STICKY ---- */
+.m-sticky{ display:none; }
+
+@media(max-width:1000px){
+  .f-wrap{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+  .f-wrap::-webkit-scrollbar{ display:none; }
+  .h-in{ flex-direction:column; align-items:flex-start; gap:28px; }
+  #hero{ height:auto; max-height:none; min-height:480px; padding-top:140px; }
+  .trip,.trip:nth-child(even){ grid-template-columns:1fr; }
+  .trip:nth-child(even) .t-media{ order:0; }
+  .t-media{ min-height:340px; }
+  .soon-row{ grid-template-columns:1fr; }
+  .v-wrap,.why-wrap{ grid-template-columns:1fr; gap:36px; }
+  .steps{ grid-template-columns:1fr; }
+  .step,.step + .step{ padding:28px 0; border-left:none; border-bottom:var(--line); }
+}
+@media(max-width:700px){
+  .h-in,.f-wrap,#trips,#vsl,#how,#why,#final{ padding-left:20px; padding-right:20px; }
+  .f-count{ display:none; }
+  .t-facts{ grid-template-columns:1fr 1fr; }
+  .t-facts div:nth-child(3){ grid-column:span 2; padding-left:0; border-left:none; border-top:var(--line); }
+  .t-media .thumbs i{ width:56px; height:42px; }
+  .why-grid{ grid-template-columns:1fr; }
+  .m-sticky{ display:flex; position:fixed; left:12px; right:12px; bottom:12px; z-index:90; justify-content:center; }
+  .m-sticky .btn{ width:100%; justify-content:center; font-size:16px; padding:12px 18px; box-shadow:0 8px 24px rgba(0,0,0,0.5); }
+}
+/* ---- HORIZONTAL COMPACT LIST ---- */
+#trips{ display:flex; flex-direction:column; gap:16px; padding-top:40px; }
+.soon-row{ display:contents; }
+#trips .trip,#trips .trip:nth-child(even),.soon-row .trip,.soon-row .trip:nth-child(even){ display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); min-height:0; }
+#trips .trip.hide{ display:none; }
+#trips .t-media,#trips .trip:nth-child(even) .t-media,.soon-row .trip .t-media{ order:0; min-height:300px; }
+#trips .t-media .thumbs{ left:14px; bottom:14px; gap:6px; }
+#trips .t-media .thumbs i{ width:58px; height:42px; }
+#trips .t-media .ph-name{ font-size:64px; }
+#trips .t-media .tags{ top:14px; left:14px; }
+#trips .t-media .num{ top:14px; right:16px; font-size:12px; }
+#trips .t-media .ph-lbl{ left:14px; bottom:14px; }
+#trips .tag{ font-size:11px; padding:4px 10px; }
+#trips .t-body{ padding:26px 30px; }
+#trips .t-eyebrow{ font-size:12.5px; }
+#trips .t-body h2{ font-size:36px; margin-top:8px; }
+#trips .t-pitch{ font-size:13.5px; line-height:1.6; margin-top:10px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+#trips .t-facts{ margin-top:16px; grid-template-columns:repeat(3,1fr); }
+#trips .t-facts div{ padding:10px 0; }
+#trips .t-facts div + div{ padding-left:14px; border-left:var(--line); border-top:none; grid-column:auto; }
+#trips .t-facts .v{ font-size:17px; margin-top:4px; }
+#trips .t-incl{ display:none; }
+#trips .t-ctas{ gap:20px; padding-top:18px; }
+#trips .t-ctas .btn{ font-size:15px; padding:8px 18px; }
+#trips .t-urg{ font-size:12px; margin-top:10px; }
+#trips .notify{ padding-top:18px; max-width:440px; }
+.soon-row .trip .t-media{ min-height:220px; }
+.soon-row .trip .t-body{ justify-content:center; }
+@media(max-width:760px){
+  #trips .trip,#trips .trip:nth-child(even),.soon-row .trip,.soon-row .trip:nth-child(even){ grid-template-columns:1fr; }
+  #trips .t-media{ min-height:0; aspect-ratio:16/10; }
+  #trips .t-body{ padding:20px; }
+  #trips .t-body h2{ font-size:28px; }
+}
+
+/* ---- SPINNING BADGE ---- */
+.spin{ position:relative; width:var(--s,170px); height:var(--s,170px); flex-shrink:0; }
+.spin svg{ position:absolute; inset:0; width:100%; height:100%; animation:spin 22s linear infinite; }
+.spin svg text{ font-family:var(--mono); font-size:10.6px; letter-spacing:0.22em; text-transform:uppercase; }
+.spin img{ position:absolute; left:50%; top:50%; width:46%; transform:translate(-50%,-50%); animation:spinR 14s linear infinite; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+@keyframes spinR{ from{ transform:translate(-50%,-50%) rotate(0); } to{ transform:translate(-50%,-50%) rotate(-360deg); } }
+@media(prefers-reduced-motion:reduce){ .spin svg,.spin img{ animation:none; } }
+#hero .spin{ position:absolute; right:40px; top:120px; z-index:12; }
+.why-wrap > h2{ display:flex; align-items:center; gap:28px; }
+@media(max-width:1000px){ #hero .spin{ display:none; } }
+</style>
+<link rel="icon" type="image/png" href="img/badge-eden.png">
+<script src="tracking.js"></script>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="stage" id="hero">
+  <div class="stage-bg"></div>
+  <div class="stage-veil"></div>
+  <div class="spin" style="--s:170px;" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><defs><path id="cH" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text fill="#C9E239"><textPath href="#cH">Find your encounter · Choose your trip · </textPath></text></svg>
+    <img src="img/sym-ring-lime.png" alt="">
+  </div>
+  <nav>
+    <a class="logo" href="index.html" aria-label="Eden Trips"><img src="img/logo-eden.png" alt="EDEN"></a>
+    <div class="navlinks" id="navlinks">
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT US</a>
+      <a href="trips.html">OUR TRIPS</a>
+      <a href="next-trip.html">NEXT TRIP</a>
+    </div>
+    <button class="navtoggle" id="navtoggle" aria-label="Menu">☰</button>
+  </nav>
+  <div class="h-in">
+    <div>
+      <div class="h-lbl rv in">OUR TRIPS</div>
+      <h1 class="rv d1 in">Choose your<br><b>encounter.</b></h1>
+    </div>
+    <div class="rv d2 in">
+      <p class="h-sub">Ocean, mountain, jungle. Every EDEN trip is small, all inclusive and handled to the last detail — your only job is to show up open.</p>
+      <div class="h-stats">
+        <div><b>4</b>destinations</div>
+        <div><b>All</b>inclusive</div>
+        <div><b>Small</b>groups</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINDER -->
+<div id="finder">
+  <div class="f-wrap">
+    <span class="q">I'm looking for</span>
+    <button class="chip on" data-f="all">All trips</button>
+    <button class="chip" data-f="open">Open now</button>
+    <button class="chip" data-f="ocean">Ocean &amp; surf</button>
+    <button class="chip" data-f="mountain">Mountain</button>
+    <button class="chip" data-f="group">Private groups</button>
+    <span class="f-count" id="fcount">4 trips</span>
+  </div>
+</div>
+
+<!-- TRIPS -->
+<section id="trips">
+
+  <!-- ITAMAMBUCA -->
+  <article class="trip" data-tags="open ocean group">
+    <a class="t-media" href="next-trip.html" aria-label="Itamambuca trip">
+      <div class="main" style="background-image:url('img/trip-hero.png')"></div>
+      <div class="tags"><span class="tag tag-lime"><span class="dot"></span>Booking now</span><span class="tag tag-dark">Surf trip</span><span class="tag tag-dark">Private groups available</span></div>
+      <span class="num">01</span>
+      <div class="thumbs"><i style="background-image:url('img/car-01.jpg')"></i><i style="background-image:url('img/car-02.jpg')"></i><i style="background-image:url('img/car-03.jpg')"></i></div>
+    </a>
+    <div class="t-body">
+      <div class="t-eyebrow">ITAMAMBUCA, BRAZIL · APRIL 2027</div>
+      <h2><b>Brazil</b> Surf Trip</h2>
+      <p class="t-pitch">Seven days in one of Brazil's last untouched coastlines. Surf lessons, an Atlantic rainforest hike, a boat trip through hidden spots and a villa steps from the beach.</p>
+      <div class="t-facts">
+        <div><div class="k">Duration</div><div class="v">7 days</div></div>
+        <div><div class="k">From</div><div class="v">$2,400</div></div>
+        <div><div class="k">Level</div><div class="v">All levels</div></div>
+      </div>
+      <div class="t-incl"><span class="tag tag-line">5 surf lessons</span><span class="tag tag-line">Villa</span><span class="tag tag-line">All meals</span><span class="tag tag-line">Yoga</span></div>
+      <div class="t-ctas">
+        <a href="book-your-place.html" class="btn btn-lime">Check available dates ↗</a>
+        <a href="next-trip.html" class="btn-link">View trip ↗</a>
+      </div>
+      <div class="t-urg"><span class="dot"></span>Limited spots — this one fills fast.</div>
+    </div>
+  </article>
+
+  <!-- COMING SOON -->
+  <div class="soon-row">
+    <article class="trip soon" data-tags="mountain group">
+      <div class="t-media">
+        <div class="main" style="background-image:url('img/pat-refugio-frey.jpg')"></div>
+        <div class="soon-stamp"><span>In the making</span></div>
+        <div class="tags"><span class="tag tag-dark">Coming soon</span><span class="tag tag-dark">Private groups available</span></div>
+        <span class="num">02</span>
+      </div>
+      <div class="t-body">
+        <div class="t-eyebrow">BARILOCHE, PATAGONIA · ARGENTINA</div>
+        <h2><b>Patagonia</b></h2>
+        <p class="t-pitch">We're scouting this one. Be the first to know when dates drop.</p>
+        <form class="notify" data-trip="Patagonia">
+          <input type="email" required placeholder="your@email.com" aria-label="Email">
+          <button type="submit" class="btn btn-dark">Notify me</button>
+        </form>
+        <div class="notify-ok">You're on the list. ✦</div>
+      </div>
+    </article>
+
+    <article class="trip soon" data-tags="ocean group">
+      <div class="t-media">
+        <div class="main" style="background-image:url('img/surfers-beach-misty.jpg')"></div>
+        <div class="soon-stamp"><span>In the making</span></div>
+        <div class="tags"><span class="tag tag-dark">Coming soon</span><span class="tag tag-dark">Private groups available</span></div>
+        <span class="num">03</span>
+      </div>
+      <div class="t-body">
+        <div class="t-eyebrow">COSTA RICA</div>
+        <h2><b>Costa Rica</b></h2>
+        <p class="t-pitch">We're scouting this one. Be the first to know when dates drop.</p>
+        <form class="notify" data-trip="Costa Rica">
+          <input type="email" required placeholder="your@email.com" aria-label="Email">
+          <button type="submit" class="btn btn-dark">Notify me</button>
+        </form>
+        <div class="notify-ok">You're on the list. ✦</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="how-wrap">
+    <h2 class="rv in">Three steps to the other side.</h2>
+    <div class="steps">
+      <div class="step rv in"><div class="n">01</div><h3>Pick your encounter</h3><p>Ocean or mountain, solo or with your crew. Every trip runs the same way: small group, all inclusive.</p></div>
+      <div class="step rv d1 in"><div class="n">02</div><h3>Lock your dates</h3><p>Check available dates and reserve with a deposit. Questions first? Book a 30-min call with a founder.</p></div>
+      <div class="step rv d2 in"><div class="n">03</div><h3>Show up open</h3><p>Transfers, stay, meals, guides and activities — handled. You just arrive.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="why-wrap">
+    <h2 class="rv in"><span class="spin" style="--s:150px;" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="cW" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text fill="#000"><textPath href="#cW">Don't know where to go? · Talk to us · </textPath></text></svg><img src="img/sym-ring-brown.png" alt=""></span><span>Why travel<br><b>with EDEN.</b></span></h2>
+    <div class="why-grid rv d1 in">
+      <div><h4>Every detail handled</h4><p>From airport pickup to the last dinner. Zero logistics on your side.</p></div>
+      <div><h4>Small, intentional groups</h4><p>Limited spots on every departure. You leave with a crew, not a crowd.</p></div>
+      <div><h4>Untouched places</h4><p>We pick destinations where the world still feels wild.</p></div>
+      <div><h4>Local guides</h4><p>People who know every break, trail and hidden spot.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="final">
+  <h2 class="rv in">Not sure which one is <b>yours?</b></h2>
+  <p class="rv d1 in">Talk to us for 30 minutes. We'll help you pick.</p>
+  <div class="final-ctas rv d2 in">
+    <a href="https://calendly.com/eden-trips-info/30min" target="_blank" rel="noopener" class="btn btn-lime">Book a call ↗</a>
+    <a href="next-trip.html" class="btn btn-outline">See the next trip ↗</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-main">
+    <div class="f-bg"></div>
+    <div class="f-contact">
+      <div class="lbl">Contact</div>
+      <a href="mailto:info@eden-trips.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>info@eden-trips.com</a>
+      <a href="https://calendly.com/eden-trips-info/30min" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11 11 0 003.5.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.4a1 1 0 011 1 11 11 0 00.6 3.5 1 1 0 01-.2 1z"/></svg>Schedule a Call</a>
+      <a href="https://www.instagram.com/eden.trips/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>@eden.trips</a>
+    </div>
+    <div class="f-claim"><h3>Built for those who feel most alive outdoors.</h3></div>
+    <img class="f-badge" src="img/badge-eden.png" alt="EDEN">
+  </div>
+  <div class="f-bar">
+    <span>© 2026 Eden Trips LLC. All rights reserved.</span>
+    <span class="r"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-conditions.html">Terms &amp; Conditions</a></span>
+  </div>
+</footer>
+
+<div class="m-sticky"><a href="book-your-place.html" class="btn btn-lime">Check available dates ↗</a></div>
+
+<script src="site.js"></script>
+<script>
+(function(){
+  // filters
+  var chips=[].slice.call(document.querySelectorAll('.chip')), trips=[].slice.call(document.querySelectorAll('#trips .trip')), count=document.getElementById('fcount');
+  chips.forEach(function(c){ c.addEventListener('click',function(){
+    chips.forEach(function(x){ x.classList.remove('on'); }); c.classList.add('on');
+    var f=c.dataset.f, n=0;
+    trips.forEach(function(t){ var ok = f==='all' || (' '+t.dataset.tags+' ').indexOf(' '+f+' ')>-1; t.classList.toggle('hide',!ok); if(ok) n++; });
+    var row=document.querySelector('.soon-row'); row.style.display = row.querySelectorAll('.trip:not(.hide)').length ? '' : 'none';
+    count.textContent = n + (n===1?' trip':' trips');
+  }); });
+
+  // notify forms -> Klaviyo (lista newsletter-web, con el viaje de interés)
+  document.querySelectorAll('.notify').forEach(function(f){ f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=f.querySelector('input[type=email]').value.trim(), trip=f.dataset.trip;
+    if(window.EDEN && email){
+      EDEN.subscribe(email, EDEN.LISTS.newsletter, 'Notify me - '+trip, { properties:{ trip_interest: trip } }).catch(function(){});
+      EDEN.event('Notify Me', email, { trip: trip }).catch(function(){});
+    }
+    if(window.fbq) fbq('track','Lead',{ content_name:'Notify me - '+trip });
+    if(window.gtag) gtag('event','generate_lead',{ trip: trip });
+    f.style.display='none'; f.nextElementSibling.style.display='block';
+  }); });
+
+  // VSL
+  var b=document.getElementById('vslBtn'), note=document.getElementById('vslNote');
+  if(b) b.addEventListener('click',function(){
+    var src=b.dataset.video;
+    if(!src){ note.style.display='block'; return; }
+    var ifr=document.createElement('iframe'); ifr.src=src; ifr.allow='autoplay; fullscreen; picture-in-picture'; ifr.allowFullscreen=true;
+    b.appendChild(ifr);
+  });
+})();
+</script>
+</body>
+</html>

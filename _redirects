@@ -1,0 +1,34 @@
+# Netlify: URLs viejas de WordPress -> sitio nuevo (301 = permanente)
+/home                    /                        301
+/about                   /about.html              301
+/about/*                 /about.html              301
+/next-trip               /next-trip.html          301
+/next-trip/*             /next-trip.html          301
+/book-your-place         /book-your-place.html    301
+/book-your-place/*       /book-your-place.html    301
+/dates                   /dates.html              301
+/dates/*                 /dates.html              301
+/terms-conditions        /terms-conditions.html   301
+/terms-conditions/*      /terms-conditions.html   301
+/privacy-policy          /privacy-policy.html     301
+/privacy-policy/*        /privacy-policy.html     301
+/thank-you               /thanks.html             301
+/thank-you/*             /thanks.html             301
+/cart                    /book-your-place.html    301
+/cart/*                  /book-your-place.html    301
+/checkout                /book-your-place.html    301
+/checkout/*              /book-your-place.html    301
+/my-account              /                        301
+/my-account/*            /                        301
+/product/*               /book-your-place.html    301
+/shop                    /trips.html              301
+/shop/*                  /trips.html              301
+/hello-world             /                        301
+/hello-world/*           /                        301
+/wp-admin                /                        301
+/wp-admin/*              /                        301
+/wp-login.php            /                        301
+/feed                    /                        301
+/feed/*                  /                        301
+# Archivos que no se publican
+/_trip-template.html     /                        301

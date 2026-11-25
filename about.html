@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Eden Trips</title>
+<meta name="description" content="We create experiences and journeys designed to bring people closer to nature, and themselves. Curated nature–based retreats.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;700;800&amp;family=Roboto+Mono:wght@400;500&amp;family=Roboto+Flex:opsz,wght@8..144,400;8..144,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* ---- HERO 1440×1000 ---- */
+#hero{ height:100vh; min-height:560px; display:flex; align-items:center; justify-content:center; }
+#hero .stage-bg{ background-image:url('img/about-hero.jpg'); background-position:center 40%; }
+#hero .stage-veil{ background:linear-gradient(to bottom, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.25) 100%); }
+#hero h1{ position:relative; z-index:10; font-family:var(--disp); font-size:clamp(42px,5.6vw,80px); font-weight:400; color:#fff; text-align:center; }
+
+/* ---- SECCIÓN NEGRA ---- */
+#pursuit{ background:var(--black); padding:110px 35px 110px; }
+.pu-wrap{ max-width:1300px; margin:0 auto; }
+.pu-intro{ display:grid; grid-template-columns:auto minmax(0,560px); justify-content:space-between; gap:64px; align-items:center; padding-bottom:56px; border-bottom:1px solid rgba(255,255,255,0.14); }
+.pu-kick{ font-family:var(--mono); font-size:13px; letter-spacing:0.12em; color:var(--lime); }
+#pursuit h2{ font-family:var(--disp); font-size:clamp(40px,4.8vw,70px); font-weight:400; color:#fff; line-height:1.02; margin-top:14px; }
+.pu-p{ font-family:var(--flex); font-size:18px; line-height:1.65; color:rgba(255,255,255,0.86); }
+.pu-p + .pu-p{ margin-top:16px; }
+.pu-p b{ color:#fff; font-weight:700; }
+.cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:56px; }
+.card .ph{ width:100%; aspect-ratio:4/3; overflow:hidden; }
+.card .ph img{ width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.22,1,.36,1); }
+.card:hover .ph img{ transform:scale(1.04); }
+.card .n{ font-family:var(--mono); font-size:12px; letter-spacing:0.12em; color:var(--lime); margin-top:24px; }
+.card h3{ font-family:var(--disp); font-size:24px; font-weight:700; color:#fff; margin-top:8px; }
+.card p{ font-family:var(--flex); font-size:15px; line-height:1.6; color:rgba(255,255,255,0.72); margin-top:10px; max-width:34ch; }
+#pursuit .btn{ margin:56px auto 0; display:flex; width:max-content; }
+@media(max-width:900px){ .pu-intro{ grid-template-columns:1fr; gap:24px; } #pursuit{ padding:80px 20px; } }
+
+/* ---- SECCIÓN MARRÓN + collage ---- */
+#next{ background:var(--brown); padding:96px 35px; position:relative; overflow:hidden; }
+.nx-wrap{ max-width:1300px; margin:0 auto; display:grid; grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr); gap:64px; align-items:center; }
+.nx-text{ display:flex; flex-direction:column; align-items:flex-start; }
+.nx-kick{ font-family:var(--mono); font-size:15px; color:var(--lime); }
+.nx-wrap h2{ font-family:var(--disp); font-size:clamp(44px,5vw,76px); font-weight:400; color:#fff; line-height:1.02; margin-top:14px; }
+.nx-p{ font-family:var(--flex); font-size:16px; line-height:1.7; color:rgba(255,255,255,0.92); max-width:460px; margin-top:24px; }
+.nx-text .btn{ margin-top:30px; }
+.nx-collage{ position:relative; aspect-ratio:1.18/1; }
+.nx-ph{ position:absolute; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,0.28); }
+.nx-ph img{ width:100%; height:100%; object-fit:cover; display:block; }
+.nx-1{ width:44%; height:52%; left:0; top:0; z-index:2; }
+.nx-2{ width:70%; height:62%; right:0; top:16%; z-index:1; }
+.nx-3{ width:38%; height:36%; left:12%; bottom:0; z-index:3; }
+
+@media(max-width:1000px){
+  .nx-wrap{ grid-template-columns:1fr; gap:44px; }
+  .nx-collage{ aspect-ratio:auto; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .nx-ph{ position:relative; inset:auto; width:auto; height:auto; aspect-ratio:4/3; box-shadow:none; }
+  .nx-2{ grid-column:span 2; aspect-ratio:16/9; order:-1; }
+}
+@media(max-width:820px){
+  .cards{ grid-template-columns:1fr; gap:36px; }
+  #pursuit,#next{ padding-left:20px; padding-right:20px; }
+}
+</style>
+<link rel="icon" type="image/png" href="img/badge-eden.png">
+<script src="tracking.js"></script>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="stage" id="hero">
+  <div class="stage-bg"></div>
+  <div class="stage-veil"></div>
+  <nav>
+    <a class="logo" href="index.html" aria-label="Eden Trips"><img src="img/logo-eden.png" alt="EDEN"></a>
+    <div class="navlinks" id="navlinks">
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT US</a>
+      <a href="trips.html">OUR TRIPS</a>
+      <a href="next-trip.html">NEXT TRIP</a>
+    </div>
+    <button class="navtoggle" id="navtoggle" aria-label="Menu">☰</button>
+  </nav>
+  <h1>About Us</h1>
+</section>
+
+<!-- BORN FROM A PURSUIT -->
+<section id="pursuit">
+  <div class="pu-wrap">
+    <div class="pu-intro">
+      <div>
+        <div class="pu-kick rv in">OUR STORY</div>
+        <h2 class="rv in">Born from<br>a pursuit.</h2>
+      </div>
+      <div class="rv d1 in">
+        <p class="pu-p">EDEN didn't start as a business. It started as a feeling — the one you get when you're moving through something vast and wild, and everything that felt urgent simply isn't.</p>
+        <p class="pu-p">We built EDEN to give other people that feeling. <b>Deliberately. Repeatedly. Together.</b></p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card rv in">
+        <div class="ph"><img src="img/about-card-1.png" alt=""></div>
+        <div class="n">01</div>
+        <h3>We Create Encounters</h3>
+        <p>Not just trips. Not itineraries. Moments where nature reminds you what actually matters.</p>
+      </div>
+      <div class="card rv d1 in">
+        <div class="ph"><img src="img/about-card-2.png" alt=""></div>
+        <div class="n">02</div>
+        <h3>The True Garden</h3>
+        <p>We seek out places where the world still feels untouched. Ocean, mountain, jungle, snow – the ecosystem changes. The feeling doesn't.</p>
+      </div>
+      <div class="card rv d2 in">
+        <div class="ph"><img src="img/about-card-3.png" alt=""></div>
+        <div class="n">03</div>
+        <h3>Every Detail, Handled</h3>
+        <p>Your only job is to show up open. We take care of everything else. We handle the journey. Nature handles the transformation.</p>
+      </div>
+    </div>
+
+    <a href="trips.html" class="btn btn-lime btn-sm rv d2 in">All Our Trips ↗</a>
+  </div>
+</section>
+
+<!-- NEXT ENCOUNTER -->
+<section id="next">
+  <div class="nx-wrap">
+    <div class="nx-text">
+      <div class="nx-kick rv in">BRAZIL · APRIL 2027</div>
+      <h2 class="rv in">Next<br>Encounter</h2>
+      <p class="nx-p rv d1 in">Seven days in one of Brazil's last untouched coastlines. Surf, jungle, ocean, and the kind of people who chose this over anything else. Itamambuca is calling — and spots are limited.</p>
+      <a href="next-trip.html" class="btn btn-lime btn-sm rv d2 in">See the full experience ↗</a>
+    </div>
+    <div class="nx-collage">
+      <div class="nx-ph nx-1 rv in"><img src="img/about-brown-1.jpg" alt=""></div>
+      <div class="nx-ph nx-2 rv d1 in"><img src="img/about-brown-2.jpg" alt=""></div>
+      <div class="nx-ph nx-3 rv d2 in"><img src="img/about-brown-3.jpg" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-main">
+    <div class="f-bg"></div>
+    <div class="f-contact">
+      <div class="lbl">Contact</div>
+      <a href="mailto:info@eden-trips.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>info@eden-trips.com</a>
+      <a href="https://calendly.com/eden-trips-info/30min" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11 11 0 003.5.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.4a1 1 0 011 1 11 11 0 00.6 3.5 1 1 0 01-.2 1z"/></svg>Schedule a Call</a>
+      <a href="https://www.instagram.com/eden.trips/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>@eden.trips</a>
+    </div>
+    <div class="f-claim"><h3>Built for those who feel most alive outdoors.</h3></div>
+    <img class="f-badge" src="img/badge-eden.png" alt="EDEN">
+  </div>
+  <div class="f-bar">
+    <span>© 2026 Eden Trips LLC. All rights reserved.</span>
+    <span class="r"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-conditions.html">Terms &amp; Conditions</a></span>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>
