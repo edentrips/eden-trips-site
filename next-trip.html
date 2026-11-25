@@ -45,6 +45,12 @@
     <div class="tp-left">
       <div class="tp-label rv in">NEXT TRIP</div>
       <h2 class="rv in">Itamambuca,<br>Brazil.</h2>
+      <div class="tp-slider" id="tpSlider">
+        <div class="tps-track"><img src="img/sl/sl-01.jpg" alt="" loading="eager"><img src="img/sl/sl-02.jpg" alt="" loading="lazy"><img src="img/sl/sl-03.jpg" alt="" loading="lazy"><img src="img/sl/sl-04.jpg" alt="" loading="lazy"><img src="img/sl/sl-05.jpg" alt="" loading="lazy"><img src="img/sl/sl-06.jpg" alt="" loading="lazy"><img src="img/sl/sl-07.jpg" alt="" loading="lazy"><img src="img/sl/sl-08.jpg" alt="" loading="lazy"><img src="img/sl/sl-09.jpg" alt="" loading="lazy"></div>
+        <button class="tps-btn prev" aria-label="Previous photo">&#8592;</button>
+        <button class="tps-btn next" aria-label="Next photo">&#8594;</button>
+        <div class="tps-count"><span>1</span> / 9</div>
+      </div>
       <div class="tp-meta rv d1 in">
         <span>April 2027 · dates TBC</span><span>7 days · 6 nights</span><span>Itamambuca, SP</span>
       </div>
@@ -288,6 +294,13 @@
   new IntersectionObserver(function(e){ heroOut=!e[0].isIntersecting; set(); }).observe(hero);
   [fin, document.querySelector('footer')].forEach(function(el,i){ if(el) new IntersectionObserver(function(e){ ends[i]=e[0].isIntersecting; set(); }).observe(el); });
 })();
+</script>
+<script>
+(function(){var w=document.getElementById('tpSlider');if(!w)return;var t=w.querySelector('.tps-track'),n=t.children.length,c=w.querySelector('.tps-count span');
+function idx(){return Math.round(t.scrollLeft/t.clientWidth);}
+function go(d){var i=(idx()+d+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});}
+w.querySelector('.prev').onclick=function(){go(-1)};w.querySelector('.next').onclick=function(){go(1)};
+t.addEventListener('scroll',function(){c.textContent=idx()+1;},{passive:true});})();
 </script>
 </body>
 </html>
