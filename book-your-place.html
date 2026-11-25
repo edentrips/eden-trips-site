@@ -3,153 +3,126 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Book Your Place | Eden Trips</title>
-<meta name="description" content="Reserve your spot for Itamambuca, Brazil — April 2027. $2,400 USD all inclusive. Deposit USD 500.">
+<title>Secure Your Spot | Eden Trips</title>
+<meta name="description" content="Secure your spot on an EDEN trip. Reserve with a deposit or pay in full. Secure payment with Stripe.">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;700;800&amp;family=Roboto+Mono:wght@400;500&amp;family=Roboto+Flex:opsz,wght@8..144,400;8..144,700&amp;family=Inter:wght@700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
 body{ background:var(--black); }
-/* nav */
 .byp-nav{ position:relative; background:var(--black); }
+.co-back{ position:relative; z-index:5; display:inline-flex; align-items:center; gap:8px; margin:8px 0 0 35px; font-family:var(--mono); font-size:13px; color:#fff; border:1px solid rgba(255,255,255,0.25); padding:8px 14px; border-radius:100px; transition:all .2s; }
+.co-back:hover{ border-color:var(--lime); color:var(--lime); }
 
-.byp{ max-width:1180px; margin:0 auto; padding:0 20px 90px; display:grid; grid-template-columns:386px 1fr; gap:clamp(28px,4vw,64px); align-items:start; }
+.co{ max-width:1180px; margin:0 auto; padding:34px 20px 100px; display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:clamp(28px,4vw,56px); align-items:start; }
 
-/* ---- TARJETA STICKY ---- */
-.sticky-col{ position:sticky; top:24px; padding-top:56px; }
-.sk-sym{ position:absolute; top:0; left:min(56%,221px); width:195px; z-index:3; }
-.sk-card{ position:relative; background:var(--brown); border:var(--line); padding:30px 26px; z-index:2; }
-.sk-all{ font-family:var(--mono); font-size:14px; color:var(--lime); }
-.sk-amt{ font-family:var(--disp); font-size:42px; font-weight:800; color:#fff; line-height:1.05; margin-top:8px; }
-.sk-per{ font-family:var(--mono); font-size:14px; color:rgba(255,255,255,0.75); margin-top:4px; }
-.sk-rows{ margin-top:26px; border-top:1px solid rgba(255,255,255,0.22); }
-.sk-row{ display:flex; justify-content:space-between; gap:14px; font-family:var(--mono); font-size:13px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,0.13); }
-.sk-row .k{ color:rgba(255,255,255,0.62); text-transform:uppercase; }
-.sk-row .v{ color:#fff; text-align:right; }
-.sk-checks{ list-style:none; margin-top:22px; display:flex; flex-direction:column; gap:10px; }
-.sk-checks li{ font-family:var(--mono); font-size:13px; color:#fff; display:flex; gap:9px; align-items:flex-start; }
-.sk-checks li::before{ content:'✓'; color:var(--lime); flex-shrink:0; }
-.sk-limited{ font-family:var(--mono); font-size:13px; color:var(--lime); margin-top:24px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.22); }
+/* encabezado y pasos */
+.co-steps{ display:flex; gap:10px; flex-wrap:wrap; font-family:var(--mono); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.5); }
+.co-steps span{ display:flex; align-items:center; gap:8px; }
+.co-steps span b{ width:22px; height:22px; border-radius:50%; border:1px solid rgba(255,255,255,0.35); display:inline-flex; align-items:center; justify-content:center; font-weight:500; font-size:11px; }
+.co-steps span.on{ color:var(--lime); }
+.co-steps span.on b{ background:var(--lime); border-color:var(--lime); color:#000; }
+.co-steps i{ color:rgba(255,255,255,0.25); font-style:normal; }
+.co h1{ font-family:var(--disp); font-size:clamp(40px,5vw,64px); font-weight:800; line-height:1.02; margin-top:18px; }
+.co-sub{ font-family:var(--flex); font-size:16px; line-height:1.7; color:rgba(255,255,255,0.75); margin-top:12px; max-width:56ch; }
 
-/* ---- COLUMNA DERECHA ---- */
-.step{ font-family:var(--mono); font-size:14px; color:rgba(255,255,255,0.6); }
-.byp h2{ font-family:var(--disp); font-size:clamp(38px,4.6vw,63px); font-weight:800; color:#fff; margin-top:10px; }
-.byp .lead{ font-family:var(--flex); font-size:15.5px; line-height:1.8; color:rgba(255,255,255,0.85); margin-top:26px; ; max-width:60ch}
-.sec{ margin-top:64px; }
+/* bloques */
+.blk{ margin-top:34px; border:1px solid rgba(255,255,255,0.18); border-radius:10px; background:rgba(255,255,255,0.03); padding:26px 24px 28px; }
+.blk-h{ display:flex; align-items:center; gap:12px; font-family:var(--mono); font-size:13px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--lime); padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.12); }
+.blk-h b{ width:24px; height:24px; border-radius:50%; background:var(--lime); color:#000; display:inline-flex; align-items:center; justify-content:center; font-size:12px; }
 
-/* grilla 2×2 */
-.facts{ display:grid; grid-template-columns:1fr 1fr; border:var(--line); margin-top:32px; }
-.fact{ background:var(--card); padding:26px 24px; border-right:var(--line); border-bottom:var(--line); }
-.fact:nth-child(2n){ border-right:none; }
-.fact:nth-child(n+3){ border-bottom:none; }
-.fact .k{ font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.55); }
-.fact .v{ font-family:var(--disp); font-size:clamp(30px,3.4vw,44px); font-weight:700; color:#fff; margin-top:10px; line-height:1.05; }
-.fact .s{ font-family:var(--mono); font-size:13px; color:rgba(255,255,255,0.6); margin-top:8px; }
+/* plan */
+.pay-cards{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:20px; }
+button.pay{ background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer; width:100%; border:1px solid rgba(255,255,255,0.25); border-radius:8px; padding:20px 22px; position:relative; transition:border-color .2s, background .2s; }
+button.pay:not(.on):hover{ border-color:rgba(255,255,255,0.5); }
+button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); padding:19px 21px; }
+.pay .radio{ position:absolute; top:18px; right:18px; width:20px; height:20px; border-radius:50%; border:1.5px solid rgba(255,255,255,0.45); }
+.pay.on .radio{ border-color:var(--lime); box-shadow:inset 0 0 0 4px #0a0a0a; background:var(--lime); }
+.pay .lbl{ font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.7); }
+.pay .amt{ font-family:var(--inter); font-size:32px; font-weight:700; color:#fff; margin-top:8px; }
+.pay .amt small{ font-family:var(--mono); font-size:12px; font-weight:400; color:rgba(255,255,255,0.6); }
+.pay .txt{ font-family:var(--mono); font-size:12px; line-height:1.6; color:rgba(255,255,255,0.6); margin-top:10px; }
 
-/* carrusel */
-.car{ margin-top:34px; position:relative; }
-.car-view{ overflow:hidden; }
-.car-track{ display:flex; gap:12px; transition:transform .5s cubic-bezier(.22,1,.36,1); }
-.car-track .s{ flex:0 0 calc((100% - 24px)/3); aspect-ratio:4/3; overflow:hidden; }
-.car-track .s img{ width:100%; height:100%; object-fit:cover; }
-.car-nav{ display:flex; align-items:center; justify-content:space-between; margin-top:16px; }
-.car-btns{ display:flex; gap:8px; }
-.car-btns button{ width:38px; height:38px; border-radius:50%; background:transparent; border:var(--line); color:#fff; font-size:15px; cursor:pointer; transition:all .2s; }
-.car-btns button:hover{ background:var(--lime); border-color:var(--lime); color:#000; }
-.car-dots{ display:flex; gap:7px; }
-.car-dots i{ width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.3); cursor:pointer; transition:background .2s; }
-.car-dots i.on{ background:var(--lime); }
-
-/* precio grande */
-.big-price{ font-family:var(--disp); font-size:clamp(38px,4.6vw,63px); font-weight:800; color:#fff; margin-top:30px; }
-.big-note{ font-family:var(--mono); font-size:13px; color:rgba(255,255,255,0.6); margin-top:8px; }
-.meta-lines{ font-family:var(--mono); font-size:16px; line-height:1.9; color:rgba(255,255,255,0.82); margin-top:26px; }
-
-/* lista incluidos */
-.inc-title{ font-family:var(--mono); font-size:24px; color:var(--lime); margin-top:56px; }
-.inc-rows{ border:var(--line); margin-top:24px; }
-.inc-row{ display:flex; justify-content:space-between; gap:16px; align-items:center; padding:16px 22px; font-family:var(--mono); font-size:14px; color:#fff; border-bottom:var(--line); }
-.inc-row:last-child{ border-bottom:none; }
-.inc-row:nth-child(odd){ background:var(--card); }
-.inc-row .tag{ font-size:12px; letter-spacing:0.08em; color:rgba(255,255,255,0.55); white-space:nowrap; }
-.inc-row.no{ color:rgba(255,255,255,0.42); }
-
-/* payment plan */
-.pay-cards{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:30px; }
-.pay{ border:var(--line); padding:22px 24px; position:relative; }
-.pay.on{ border:2px solid var(--lime); }
-.pay .tag{ font-family:var(--mono); font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--lime); }
-.pay .amt{ font-family:var(--inter); font-size:36px; font-weight:700; color:#fff; margin-top:8px; }
-.pay .lbl{ font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:#555; margin-top:6px; }
-.pay .txt{ font-family:var(--mono); font-size:12px; line-height:1.6; color:#777; margin-top:12px; }
-.pay-row{ display:flex; align-items:flex-end; gap:18px; margin-top:26px; flex-wrap:wrap; }
-.qty-box{ display:flex; flex-direction:column; gap:8px; }
-.qty-lbl{ font-family:var(--mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.75); }
+/* viajeros */
+.qty-row{ display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-top:24px; }
+.qty-row .k{ font-family:var(--mono); font-size:13px; color:#fff; }
+.qty-row .k span{ display:block; font-size:12px; color:rgba(255,255,255,0.55); margin-top:4px; }
 .stepper{ display:flex; align-items:center; border:1.5px solid rgba(255,255,255,0.55); border-radius:6px; background:rgba(255,255,255,0.06); overflow:hidden; }
 .stepper button{ width:52px; height:52px; background:transparent; border:none; color:var(--lime); font-size:24px; font-weight:500; cursor:pointer; transition:background .2s; }
 .stepper button:hover{ background:rgba(201,226,57,0.14); }
+.stepper button:disabled{ color:rgba(255,255,255,0.25); cursor:default; background:transparent; }
 .stepper span{ min-width:56px; text-align:center; font-family:var(--mono); font-size:22px; font-weight:500; color:#fff; border-left:1px solid rgba(255,255,255,0.25); border-right:1px solid rgba(255,255,255,0.25); line-height:52px; }
-.reserve{ font-family:var(--mono); font-size:15px; font-weight:500; background:var(--lime); color:#000; border:none; border-radius:6px; height:52px; padding:0 28px; cursor:pointer; transition:opacity .2s; }
-.reserve:hover{ opacity:.9; }
+.multi-note{ display:none; margin-top:16px; font-family:var(--mono); font-size:12.5px; line-height:1.6; color:rgba(255,255,255,0.85); background:rgba(201,226,57,0.08); border:1px solid rgba(201,226,57,0.35); border-radius:6px; padding:12px 14px; }
+.multi-note.on{ display:block; }
 
-.all-trips{ display:flex; justify-content:center; }
-button.pay{ background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer; width:100%; }
-button.pay:not(.on):hover{ border-color:rgba(255,255,255,0.45); }
-.pay .tag{ visibility:hidden; }
-.pay.on .tag{ visibility:visible; }
-
-/* booking form */
-.bk{ margin-top:34px; border:var(--line); padding:30px 28px; background:rgba(16,16,16,0.68); }
-.bk{ display:none !important; }
-.bk.open{ display:block !important; }
-.bk-step{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--lime); }
-.bk h3{ font-family:var(--disp); font-size:30px; font-weight:800; color:#fff; margin-top:8px; }
-.bk-sum{ font-family:var(--mono); font-size:13px; color:rgba(255,255,255,0.72); margin-top:10px; line-height:1.7; }
-.pax{ margin-top:22px; padding:22px 22px 24px; border:1px solid rgba(255,255,255,0.18); border-radius:8px; background:rgba(255,255,255,0.03); }
-.pax h4{ font-family:var(--mono); font-size:13px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--lime); padding-bottom:14px; border-bottom:1px solid rgba(255,255,255,0.12); }
-.pax h4 span{ color:rgba(255,255,255,0.55); font-weight:400; text-transform:none; letter-spacing:0; }
-.bk-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px 20px; margin-top:18px; }
+/* campos */
+.bk-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px 20px; margin-top:20px; }
 .bk-grid .full{ grid-column:1 / -1; }
 .fld label{ display:block; font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.62); }
+.fld label em{ font-style:normal; text-transform:none; letter-spacing:0; color:rgba(255,255,255,0.4); }
 .fld input,.fld select,.fld textarea{ width:100%; margin-top:7px; font-family:var(--flex); font-size:16px; color:#fff; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.28); padding:12px 14px; outline:none; border-radius:6px; transition:border-color .2s, background .2s; }
-.fld input::placeholder{ color:rgba(255,255,255,0.35); }
+.fld input::placeholder,.fld textarea::placeholder{ color:rgba(255,255,255,0.35); }
 .fld input:hover,.fld select:hover,.fld textarea:hover{ border-color:rgba(255,255,255,0.5); }
+.fld input:focus,.fld select:focus,.fld textarea:focus{ border-color:var(--lime); background:rgba(255,255,255,0.11); box-shadow:0 0 0 3px rgba(201,226,57,0.18); }
 .fld select option{ background:#111; color:#fff; }
 .fld textarea{ min-height:96px; resize:vertical; }
-.fld input:focus,.fld select:focus,.fld textarea:focus{ border-color:var(--lime); background:rgba(255,255,255,0.11); box-shadow:0 0 0 3px rgba(201,226,57,0.18); }
-.bk-checks{ margin-top:26px; display:flex; flex-direction:column; gap:12px; }
+.sub-h{ font-family:var(--mono); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-top:28px; }
+
+/* confirmacion */
+.bk-checks{ margin-top:22px; display:flex; flex-direction:column; gap:12px; }
 .chk{ display:flex; gap:10px; align-items:flex-start; font-family:var(--mono); font-size:13px; line-height:1.6; color:rgba(255,255,255,0.82); cursor:pointer; }
-.chk input{ margin-top:4px; accent-color:#C9E239; width:16px; height:16px; flex:0 0 auto; }
+.chk input{ margin-top:4px; accent-color:#C9E239; width:17px; height:17px; flex:0 0 auto; }
 .chk a{ color:var(--lime); }
-.bk-actions{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:28px; }
-.bk-note{ font-family:var(--mono); font-size:12px; color:rgba(255,255,255,0.6); line-height:1.6; }
-.bk-status{ font-family:var(--mono); font-size:13px; color:var(--lime); margin-top:14px; min-height:1em; }
+.to-pay{ width:100%; margin-top:24px; font-family:var(--mono); font-size:16px; font-weight:500; background:var(--lime); color:#000; border:none; border-radius:8px; height:58px; cursor:pointer; transition:opacity .2s; }
+.to-pay:hover{ opacity:.92; }
+.to-pay:disabled{ opacity:.6; cursor:wait; }
+.pay-trust{ display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:14px; font-family:var(--mono); font-size:12px; color:rgba(255,255,255,0.6); }
+.bk-status{ font-family:var(--mono); font-size:13px; color:var(--lime); margin-top:12px; min-height:1em; text-align:center; }
 .bk-hp{ position:absolute; left:-9999px; }
-@media(max-width:640px){ .bk{ padding:24px 18px; } .bk-grid{ grid-template-columns:1fr; } }
-/* disclaimers */
-.disc{ margin-top:26px; display:flex; flex-direction:column; gap:24px; }
-.disc h4{ font-family:var(--mono); font-size:14px; font-weight:500; color:#fff; display:flex; gap:9px; }
-.disc h4::before{ content:'✓'; color:var(--lime); }
-.disc p{ font-family:var(--flex); font-size:15.5px; line-height:1.75; color:rgba(255,255,255,0.68); margin-top:8px; padding-left:23px; ; max-width:60ch}
-.disc a{ color:var(--lime); }
+.policy{ font-family:var(--mono); font-size:12px; line-height:1.7; color:rgba(255,255,255,0.55); margin-top:18px; }
+.policy a{ color:var(--lime); }
+
+/* resumen */
+.sum-col{ position:sticky; top:24px; }
+.sum{ background:var(--brown); border:var(--line); border-radius:10px; overflow:hidden; }
+.sum-img{ aspect-ratio:16/9; background:#2a2320 center/cover no-repeat; }
+.sum-in{ padding:22px 22px 24px; }
+.sum-k{ font-family:var(--mono); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--lime); }
+.sum-name{ font-family:var(--disp); font-size:26px; font-weight:700; line-height:1.1; margin-top:6px; }
+.sum-rows{ margin-top:16px; border-top:1px solid rgba(255,255,255,0.22); }
+.sum-row{ display:flex; justify-content:space-between; gap:14px; font-family:var(--mono); font-size:13px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.13); }
+.sum-row .k{ color:rgba(255,255,255,0.62); }
+.sum-row .v{ color:#fff; text-align:right; }
+.sum-total{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-top:16px; }
+.sum-total .k{ font-family:var(--mono); font-size:13px; text-transform:uppercase; letter-spacing:0.08em; }
+.sum-total .v{ font-family:var(--inter); font-size:30px; font-weight:700; }
+.sum-later{ font-family:var(--mono); font-size:12px; color:rgba(255,255,255,0.7); text-align:right; margin-top:4px; min-height:1em; }
+.sum-checks{ list-style:none; margin-top:18px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.22); display:flex; flex-direction:column; gap:8px; }
+.sum-checks li{ font-family:var(--mono); font-size:12.5px; color:#fff; display:flex; gap:9px; }
+.sum-checks li::before{ content:'✓'; color:var(--lime); flex-shrink:0; }
+.sum-guar{ margin-top:18px; font-family:var(--mono); font-size:12px; line-height:1.6; color:#fff; background:rgba(0,0,0,0.25); border-left:3px solid var(--lime); padding:12px 14px; }
+.sum-help{ margin-top:16px; font-family:var(--mono); font-size:12.5px; color:rgba(255,255,255,0.75); text-align:center; }
+.sum-help a{ color:var(--lime); }
 
 @media(max-width:1000px){
-  .byp{ grid-template-columns:1fr; padding-bottom:64px; }
-  .sticky-col{ position:relative; padding-top:48px; }
-  .sk-sym{ left:auto; right:6%; width:150px; }
-  .facts,.pay-cards{ grid-template-columns:1fr; }
-  .fact{ border-right:none; border-bottom:var(--line); }
-  .fact:last-child{ border-bottom:none; }
-  .car-track .s{ flex:0 0 calc((100% - 12px)/2); }
+  .co{ grid-template-columns:1fr; }
+  .sum-col{ position:relative; top:0; }
+  .sum-img{ aspect-ratio:21/9; }
 }
 @media(max-width:640px){
-  .car-track .s{ flex:0 0 100%; }
-  .inc-row{ padding:14px 16px; font-size:13px; }
+  .co-back{ margin-left:20px; }
+  .co{ padding-top:20px; }
+  .blk{ padding:22px 16px 24px; }
+  .pay-cards,.bk-grid{ grid-template-columns:1fr; }
+  .sum-checks{ display:none; }
+  .sum-img{ display:none; }
 }
 </style>
 <link rel="icon" type="image/png" href="img/badge-eden.png">
 <script src="tracking.js"></script>
+<script src="trips-data.js"></script>
 </head>
 <body>
 
@@ -159,222 +132,112 @@ button.pay:not(.on):hover{ border-color:rgba(255,255,255,0.45); }
     <a href="index.html">HOME</a>
     <a href="about.html">ABOUT US</a>
     <a href="trips.html">OUR TRIPS</a>
-      <a href="next-trip.html">NEXT TRIP</a>
+    <a href="next-trip.html">NEXT TRIP</a>
   </div>
   <button class="navtoggle" id="navtoggle" aria-label="Menu">☰</button>
 </nav>
-  <a class="back-trips" href="trips.html">← Back to all trips</a>
+<a class="co-back" id="backTrip" href="next-trip.html">← Back to trip details</a>
 
-<div class="byp">
-  <!-- ---------- STICKY CARD ---------- -->
-  <div class="sticky-col">
-    <img class="sk-sym" src="img/sym-figures.png" alt="">
-    <div class="sk-card">
-      <div class="sk-all">All inclusive</div>
-      <div class="sk-amt">$2,400 USD</div>
-      <div class="sk-per">per person</div>
-      <div class="sk-rows">
-        <div class="sk-row"><span class="k">Location</span><span class="v">Itamambuca, Brazil</span></div>
-        <div class="sk-row"><span class="k">Dates</span><span class="v">April 2027 · dates TBC</span></div>
-        <div class="sk-row"><span class="k">Duration</span><span class="v">7 days · 6 nights</span></div>
-      </div>
-      <ul class="sk-checks">
-        <li>5 surf lessons with boards</li>
-        <li>Surf photo package</li>
-        <li>All meals by local chefs</li>
-        <li>Villa steps from the beach</li>
-        <li>Boat trip + rainforest hike</li>
-        <li>2 yoga classes</li>
-        <li>24/7 EDEN support</li>
-      </ul>
-      <div class="sk-limited">● Limited spots available</div>
+<div class="co">
+  <!-- ---------- FORMULARIO ---------- -->
+  <form id="booking" novalidate>
+    <div class="co-steps" aria-label="Booking steps">
+      <span class="on"><b>1</b>Your booking</span><i>—</i>
+      <span class="on"><b>2</b>Your details</span><i>—</i>
+      <span><b>3</b>Secure payment</span>
     </div>
-  </div>
+    <h1>Secure your spot.</h1>
+    <p class="co-sub">Two minutes and you're in. Choose how you want to pay, tell us who's coming and finish on Stripe.</p>
 
-  <!-- ---------- CONTENIDO ---------- -->
-  <div>
-    <div class="step">01 — Overview</div>
-    <h2>The Trip</h2>
-
-    <div class="facts">
-      <div class="fact"><div class="k">Destination</div><div class="v">Itamambuca</div><div class="s">São Paulo State, Brazil</div></div>
-      <div class="fact"><div class="k">Dates</div><div class="v">April 2027</div><div class="s">Exact dates TBC · 7 days</div></div>
-      <div class="fact"><div class="k">Group size</div><div class="v">Max. 15</div><div class="s">Intimate experience</div></div>
-      <div class="fact"><div class="k">Level required</div><div class="v">None</div><div class="s">All levels welcome</div></div>
-    </div>
-
-    <p class="lead">Itamambuca is one of the wildest beaches in São Paulo State. Surrounded by the Atlantic rainforest, with mellow waves for surfers of any level. This trip is designed so you live a completely different week — no notifications, no city noise.</p>
-
-    <!-- CARRUSEL -->
-    <div class="car">
-      <div class="car-view">
-        <div class="car-track" id="ctrack">
-          <div class="s"><img src="img/car-01.jpg" alt=""></div>
-          <div class="s"><img src="img/car-02.jpg" alt=""></div>
-          <div class="s"><img src="img/car-03.jpg" alt=""></div>
-          <div class="s"><img src="img/car-04.jpg" alt=""></div>
-          <div class="s"><img src="img/car-05.jpg" alt=""></div>
-          <div class="s"><img src="img/car-06.jpg" alt=""></div>
-          <div class="s"><img src="img/car-07.jpg" alt=""></div>
-          <div class="s"><img src="img/car-08.jpg" alt=""></div>
-          <div class="s"><img src="img/car-09.jpg" alt=""></div>
-          <div class="s"><img src="img/car-10.jpg" alt=""></div>
-          <div class="s"><img src="img/car-11.jpg" alt=""></div>
-          <div class="s"><img src="img/car-12.jpg" alt=""></div>
-          <div class="s"><img src="img/car-13.jpg" alt=""></div>
-          <div class="s"><img src="img/car-14.jpg" alt=""></div>
-          <div class="s"><img src="img/car-15.jpg" alt=""></div>
-        </div>
-      </div>
-      <div class="car-nav">
-        <div class="car-dots" id="cdots"></div>
-        <div class="car-btns">
-          <button id="cprev" aria-label="Previous">‹</button>
-          <button id="cnext" aria-label="Next">›</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- PRECIO -->
-    <div class="sec">
-      <h2>Everything handled. Nothing left to figure out.</h2>
-      <div class="meta-lines">Location: Itamambuca, Brazil<br>Dates: April 2027 (exact dates to be confirmed)<br>Duration: 7 days · 6 nights</div>
-      <div class="big-price">$2,400 USD</div>
-      <div class="big-note">*per person – all inclusive</div>
-    </div>
-
-    <!-- WHAT'S INCLUDED -->
-    <div class="inc-title">WHAT'S INCLUDED</div>
-    <div class="inc-rows">
-      <div class="inc-row"><span>7 days &amp; 6 nights villa accommodation</span><span class="tag">INCLUDED</span></div>
-      <div class="inc-row"><span>All meals by local chefs</span><span class="tag">INCLUDED</span></div>
-      <div class="inc-row"><span>5 surf lessons with boards</span><span class="tag">INCLUDED</span></div>
-      <div class="inc-row"><span>Surf photo package</span><span class="tag">INCLUDED</span></div>
-      <div class="inc-row"><span>Boat trip</span><span class="tag">INCLUDED</span></div>
-      <div class="inc-row"><span>Guided hike + waterfall</span><span class="tag">INCLUDED</span></div>
-      <div class="inc-row"><span>2 yoga classes</span><span class="tag">INCLUDED</span></div>
-      <div class="inc-row"><span>Round-trip transfer GRU ↔ Itamambuca</span><span class="tag">INCLUDED</span></div>
-      <div class="inc-row"><span>24/ EDEN Support</span><span class="tag">INCLUDED</span></div>
-      <div class="inc-row no"><span>Flights</span><span class="tag">NOT INCLUDED</span></div>
-      <div class="inc-row no"><span>Travel insurance</span><span class="tag">NOT INCLUDED</span></div>
-    </div>
-
-    <!-- PAYMENT PLAN -->
-    <div class="sec">
-      <h2>Payment Plan</h2>
+    <!-- 1. PLAN Y VIAJEROS -->
+    <div class="blk">
+      <div class="blk-h"><b>1</b>Your booking</div>
       <div class="pay-cards">
         <button type="button" class="pay on" data-plan="deposit" aria-pressed="true">
-          <div class="tag">Selected</div>
-          <div class="amt">USD 500</div>
-          <div class="lbl">Deposit + Balance</div>
-          <div class="txt">Reserve with USD 500 now. Pay the rest before departure.</div>
+          <span class="radio"></span>
+          <div class="lbl">Reserve with a deposit</div>
+          <div class="amt"><span data-price="deposit">USD 500</span> <small>/ person today</small></div>
+          <div class="txt">Pay the rest later. <span data-balance></span></div>
         </button>
         <button type="button" class="pay" data-plan="full" aria-pressed="false">
-          <div class="tag">Selected</div>
-          <div class="amt">USD 2,400</div>
-          <div class="lbl">Full Payment</div>
-          <div class="txt">Pay everything upfront. No follow-up payments.</div>
+          <span class="radio"></span>
+          <div class="lbl">Pay in full</div>
+          <div class="amt"><span data-price="full">USD 2,400</span> <small>/ person</small></div>
+          <div class="txt">Everything paid upfront. No follow-up payments.</div>
         </button>
       </div>
-      <div class="pay-row">
-        <div class="qty-box">
-          <div class="qty-lbl">Travelers</div>
-          <div class="stepper">
-            <button type="button" id="qminus" aria-label="One less traveler">−</button>
-            <span id="qty" aria-live="polite">1</span>
-            <button type="button" id="qplus" aria-label="One more traveler">+</button>
-          </div>
-        </div>
-        <button type="button" class="reserve" id="reserve" aria-controls="booking" aria-expanded="false">Reserve spot</button>
-      </div>
-
-      <!-- BOOKING FORM: se completa antes de pagar -->
-      <form class="bk" id="booking" novalidate>
-        <div class="bk-step">Step 1 of 2 · Traveler details</div>
-        <h3>Who's coming?</h3>
-        <div class="bk-sum" id="bkSum"></div>
-
-        <div id="paxList"></div>
-
-        <div class="pax">
-          <h4>A few more things</h4>
-          <div class="bk-grid">
-            <div class="fld">
-              <label for="howFound">How did you find us?</label>
-              <select id="howFound" name="how_found" required>
-                <option value="">Select one</option>
-                <option>Instagram</option>
-                <option>Facebook / Meta ad</option>
-                <option>Friend or referral</option>
-                <option>Creator / influencer</option>
-                <option>Google</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div class="fld">
-              <label for="groupName">Traveling with a group? (optional)</label>
-              <input id="groupName" name="group" type="text" placeholder="Group or friend's name">
-            </div>
-            <div class="fld full">
-              <label for="specialReq">Special requirements (optional)</label>
-              <textarea id="specialReq" name="special_requirements" placeholder="Dietary needs, allergies, injuries, anything we should know"></textarea>
-            </div>
-          </div>
-        </div>
-
-        <div class="bk-checks">
-          <label class="chk"><input type="checkbox" id="terms" name="terms" required> <span>I have read and accept the <a href="terms-conditions.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>, including the cancellation policy and the arbitration agreement, on behalf of all travelers in this booking.</span></label>
-          <label class="chk"><input type="checkbox" id="newsletter" name="newsletter" checked> <span>Send me trip news and future dates from EDEN.</span></label>
-        </div>
-        <input class="bk-hp" type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-        <div class="bk-actions">
-          <button type="submit" class="reserve" id="toPay">Continue to payment ↗</button>
-          <span class="bk-note">Step 2: secure payment with Stripe. Card, Apple Pay or Google Pay.<br>Exact April dates TBC. If they don't work for you, your deposit is refunded in full.</span>
-        </div>
-        <div class="bk-status" id="bkStatus" role="status" aria-live="polite"></div>
-      </form>
-    </div>
-
-    <!-- DISCLAIMERS -->
-    <div class="sec">
-      <h2>Disclaimers</h2>
-      <div class="disc">
-        <div>
-          <h4>Dates</h4>
-          <p>Booking is open for April 2027 and the exact dates are still to be confirmed. We'll email you as soon as they're set. If the final dates don't work for you, we refund your deposit in full. Details in our <a href="terms-conditions.html">Terms and Conditions</a>.</p>
-        </div>
-        <div>
-          <h4>Cancellation</h4>
-          <p>Cancellations 90+ days before departure: deposit only forfeited. 60–89 days: 25% of total. 30–59 days: 50%. 15–29 days: 75%. 14 days or fewer: no refund. Full policy in our <a href="terms-conditions.html">Terms &amp; Conditions</a>.</p>
-        </div>
-        <div>
-          <h4>Flights</h4>
-          <p>Not included. EDEN takes care of the round-trip transfer from São Paulo-Guarulhos airport to the Villa.</p>
-        </div>
-        <div>
-          <h4>Transfers</h4>
-          <p>Round-trip group transfer between Guarulhos Airport (GRU) and the villa is included. Departure from the airport at 1:00 PM on day one — return departure from the villa at 9:00 AM on the last day, arriving back at GRU at approximately 1:00 PM. Full logistics and meeting point details will be sent via email 30 days before the trip.</p>
-        </div>
-        <div>
-          <h4>Travel insurance</h4>
-          <p>Not included and strongly recommended, including coverage for trip cancellation, medical care and surfing. See our <a href="terms-conditions.html">Terms and Conditions</a> for details.</p>
-        </div>
-        <div>
-          <h4>Accommodation</h4>
-          <p>Shared house format. Rooms for 2–3 people. Solo travelers matched with a roommate.</p>
-        </div>
-        <div>
-          <h4>Documentation</h4>
-          <p>Valid passport required. US citizens need a Brazil e-Visa (simple online process, valid 10 years).</p>
+      <div class="qty-row">
+        <div class="k">Travelers<span>How many people are coming?</span></div>
+        <div class="stepper">
+          <button type="button" id="qminus" aria-label="One less traveler">−</button>
+          <span id="qty" aria-live="polite">1</span>
+          <button type="button" id="qplus" aria-label="One more traveler">+</button>
         </div>
       </div>
+      <div class="multi-note" id="multiNote">Booking for more than one person? Just fill in your details as the main contact. We'll email you after booking to collect the details of the rest of your group.</div>
     </div>
 
-    <div class="sec all-trips">
-      <a href="trips.html" class="btn btn-outline">← See all trips</a>
+    <!-- 2. DATOS -->
+    <div class="blk">
+      <div class="blk-h"><b>2</b>Your details</div>
+      <div class="bk-grid">
+        <div class="fld"><label for="p1_first">First name</label><input id="p1_first" name="p1_first" type="text" required autocomplete="given-name"></div>
+        <div class="fld"><label for="p1_last">Last name</label><input id="p1_last" name="p1_last" type="text" required autocomplete="family-name"></div>
+        <div class="fld"><label for="p1_email">Email</label><input id="p1_email" name="p1_email" type="email" required autocomplete="email"></div>
+        <div class="fld"><label for="p1_phone">Phone <em>(with country code)</em></label><input id="p1_phone" name="p1_phone" type="tel" required autocomplete="tel" placeholder="+1 555 123 4567"></div>
+        <div class="fld"><label for="p1_dob">Date of birth</label><input id="p1_dob" name="p1_dob" class="dob" type="text" required inputmode="numeric" placeholder="MM/DD/YYYY" maxlength="10" pattern="(0[1-9]|1[0-2])/(0[1-9]|[12][0-9]|3[01])/(19|20)[0-9]{2}" title="MM/DD/YYYY" autocomplete="bday"></div>
+        <div class="fld"><label for="p1_country">Country</label><input id="p1_country" name="p1_country" type="text" required autocomplete="country-name"></div>
+        <div class="fld"><label for="p1_state">State / Province</label><input id="p1_state" name="p1_state" type="text" required autocomplete="address-level1"></div>
+        <div class="fld">
+          <label for="howFound">How did you find us?</label>
+          <select id="howFound" name="how_found" required>
+            <option value="">Select one</option>
+            <option>Instagram</option>
+            <option>Facebook / Meta ad</option>
+            <option>Friend or referral</option>
+            <option>Creator / influencer</option>
+            <option>Google</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fld full"><label for="groupName">Traveling with friends? <em>(optional)</em></label><input id="groupName" name="group" type="text" placeholder="Their names, so we can room you together"></div>
+        <div class="fld full"><label for="specialReq">Anything we should know? <em>(optional)</em></label><textarea id="specialReq" name="special_requirements" placeholder="Dietary needs, allergies, injuries"></textarea></div>
+      </div>
+
+      <div class="bk-checks">
+        <label class="chk"><input type="checkbox" id="terms" name="terms" required> <span>I accept the <a href="terms-conditions.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>, including the cancellation policy and the arbitration agreement, on behalf of everyone in this booking.</span></label>
+        <label class="chk"><input type="checkbox" id="newsletter" name="newsletter" checked> <span>Send me trip news and future dates from EDEN.</span></label>
+      </div>
+      <input class="bk-hp" type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button type="submit" class="to-pay" id="toPay">Continue to secure payment ↗</button>
+      <div class="pay-trust"><span>🔒 Secure payment with Stripe</span><span>Card · Apple Pay · Google Pay</span></div>
+      <div class="bk-status" id="bkStatus" role="status" aria-live="polite"></div>
+      <p class="policy">Cancellation: 90+ days before departure, only the deposit is kept. 60-89 days: 25% of the total. 30-59 days: 50%. 15-29 days: 75%. 14 days or less: no refund. Full policy in our <a href="terms-conditions.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</p>
     </div>
-  </div>
+  </form>
+
+  <!-- ---------- RESUMEN ---------- -->
+  <aside class="sum-col" aria-label="Booking summary">
+    <div class="sum">
+      <div class="sum-img" id="sumImg"></div>
+      <div class="sum-in">
+        <div class="sum-k">Your trip</div>
+        <div class="sum-name" id="sumName">Itamambuca, Brazil Surf Trip</div>
+        <div class="sum-rows">
+          <div class="sum-row"><span class="k">Dates</span><span class="v" id="sumDates"></span></div>
+          <div class="sum-row"><span class="k">Duration</span><span class="v" id="sumDur"></span></div>
+          <div class="sum-row"><span class="k">Travelers</span><span class="v" id="sumN">1</span></div>
+          <div class="sum-row"><span class="k">Payment</span><span class="v" id="sumPlan">Deposit</span></div>
+        </div>
+        <div class="sum-total"><span class="k">Due today</span><span class="v" id="sumToday">USD 500</span></div>
+        <div class="sum-later" id="sumLater"></div>
+        <ul class="sum-checks" id="sumChecks"></ul>
+        <div class="sum-guar" id="sumGuar"></div>
+        <div class="sum-help">Questions? <a href="https://calendly.com/eden-trips-info/30min" target="_blank" rel="noopener">Book a 15-min call</a></div>
+      </div>
+    </div>
+  </aside>
 </div>
 
 <!-- Netlify Forms: declaración estática del formulario de reservas (no se ve) -->
@@ -406,138 +269,89 @@ button.pay:not(.on):hover{ border-color:rgba(255,255,255,0.45); }
 
 <script src="site.js"></script>
 <script>
-/* carrusel */
+/* checkout: lee el viaje de trips-data.js (?trip=ID), plan + viajeros + datos -> Netlify Forms + Klaviyo -> Stripe */
 (function(){
-  var track=document.getElementById('ctrack'); if(!track) return;
-  var slides=track.children.length, i=0;
-  function perView(){ var w=innerWidth; return w<=640?1:(w<=1000?2:3); }
-  function pages(){ return Math.max(1, slides - perView() + 1); }
-  var dots=document.getElementById('cdots');
-  function buildDots(){
-    dots.innerHTML='';
-    for(var k=0;k<pages();k++){
-      var d=document.createElement('i');
-      d.addEventListener('click', (function(n){ return function(){ i=n; go(); }; })(k));
-      dots.appendChild(d);
-    }
-  }
-  function go(){
-    var view=track.parentElement.clientWidth;
-    var step=(view+12)/perView();
-    if(i<0) i=pages()-1;
-    if(i>pages()-1) i=0;
-    track.style.transform='translateX('+(-i*step)+'px)';
-    [].forEach.call(dots.children,function(d,n){ d.className = n===i?'on':''; });
-  }
-  document.getElementById('cnext').addEventListener('click',function(){ i++; go(); });
-  document.getElementById('cprev').addEventListener('click',function(){ i--; go(); });
-  addEventListener('resize',function(){ buildDots(); i=0; go(); });
-  buildDots(); go();
-})();
+  var params = new URLSearchParams(location.search);
+  var ID = params.get('trip') || window.EDEN_DEFAULT_TRIP;
+  var T = (window.EDEN_TRIPS||{})[ID] || window.EDEN_TRIPS[window.EDEN_DEFAULT_TRIP];
+  var plan = params.get('plan')==='full' ? 'full' : 'deposit', n = 1;
 
-/* reserva: plan + cantidad + formulario de pasajeros -> Netlify Forms -> Stripe */
-(function(){
-  /* Pegar acá los Payment Links de Stripe cuando estén creados */
-  var STRIPE_LINKS = { deposit: 'https://buy.stripe.com/6oU9AT0k38pKci2fwVa3u04', full: 'https://buy.stripe.com/3cIbJ11o721mci284ta3u05' };
-  /* Saldo (se manda por mail, no va en el sitio): https://buy.stripe.com/eVq7sL1o7dK4fue5Wla3u06 */
-  var TRIP = 'Brazil Surf Trip - Itamambuca - April 2027';
-  var PRICES = { deposit: 500, full: 2400 };
-  var MAX = 15;
-
-  var q=document.getElementById('qty'), n=1, plan='deposit';
-  var form=document.getElementById('booking'), list=document.getElementById('paxList');
-  var sum=document.getElementById('bkSum'), status=document.getElementById('bkStatus');
-  var reserveBtn=document.getElementById('reserve');
-
-  function fld(id,label,type,extra){
-    return '<div class="fld"><label for="'+id+'">'+label+'</label><input id="'+id+'" name="'+id+'" type="'+type+'" required '+(extra||'')+'></div>';
-  }
-  function paxBlock(i){
-    var p='p'+i+'_';
-    return '<div class="pax" data-i="'+i+'"><h4>Traveler '+i+(i===1?' <span>· main contact</span>':'')+'</h4><div class="bk-grid">'+
-      fld(p+'first','First name','text','autocomplete="'+(i===1?'given-name':'off')+'"')+
-      fld(p+'last','Last name','text','autocomplete="'+(i===1?'family-name':'off')+'"')+
-      fld(p+'dob','Date of birth (MM/DD/YYYY)','text','inputmode="numeric" placeholder="MM/DD/YYYY" maxlength="10" pattern="(0[1-9]|1[0-2])/(0[1-9]|[12][0-9]|3[01])/(19|20)[0-9]{2}" title="MM/DD/YYYY" autocomplete="'+(i===1?'bday':'off')+'" class="dob"')+
-      fld(p+'country','Country','text','autocomplete="'+(i===1?'country-name':'off')+'"')+
-      fld(p+'state','State / Province','text')+
-      fld(p+'email','Email','email','autocomplete="'+(i===1?'email':'off')+'"')+
-      fld(p+'phone','Phone (with country code)','tel','autocomplete="'+(i===1?'tel':'off')+'"')+
-      '</div></div>';
-  }
   function money(v){ return 'USD '+v.toLocaleString('en-US'); }
-  function render(){
-    /* conserva lo que ya se escribió */
-    var keep={}; [].forEach.call(list.querySelectorAll('input'),function(el){ keep[el.id]=el.value; });
-    var h=''; for(var i=1;i<=n;i++) h+=paxBlock(i);
-    list.innerHTML=h;
-    Object.keys(keep).forEach(function(id){ var el=document.getElementById(id); if(el) el.value=keep[id]; });
-    sum.innerHTML = n+' traveler'+(n>1?'s':'')+' · '+(plan==='deposit'?'Deposit':'Full payment')+' · <b style="color:#fff">'+money(PRICES[plan]*n)+'</b> today'+
-      (plan==='deposit' ? '<br>Balance of '+money((PRICES.full-PRICES.deposit)*n)+' due before departure.' : '');
+  function $(id){ return document.getElementById(id); }
+
+  /* cargar datos del viaje */
+  document.title = 'Secure Your Spot - '+T.shortName+' | Eden Trips';
+  $('backTrip').href = T.page;
+  $('sumName').textContent = T.name;
+  $('sumDates').textContent = T.dates;
+  $('sumDur').textContent = T.duration;
+  $('sumImg').style.backgroundImage = "url('"+T.image+"')";
+  $('sumGuar').textContent = T.guarantee;
+  $('sumChecks').innerHTML = T.highlights.map(function(h){ return '<li>'+h+'</li>'; }).join('');
+  [].forEach.call(document.querySelectorAll('[data-price]'),function(el){ el.textContent = money(T.prices[el.dataset.price]); });
+  [].forEach.call(document.querySelectorAll('[data-balance]'),function(el){ el.textContent = T.balanceNote; });
+
+  function update(){
+    $('qty').textContent = n;
+    $('qminus').disabled = n<=1; $('qplus').disabled = n>=T.maxTravelers;
+    $('multiNote').classList.toggle('on', n>1);
+    $('sumN').textContent = n;
+    $('sumPlan').textContent = plan==='deposit' ? 'Deposit' : 'Paid in full';
+    $('sumToday').textContent = money(T.prices[plan]*n);
+    $('sumLater').textContent = plan==='deposit' ? 'Balance of '+money((T.prices.full-T.prices.deposit)*n)+' due 60 days before departure' : 'Nothing else to pay';
+    [].forEach.call(document.querySelectorAll('button.pay'),function(b){ var on=b.dataset.plan===plan; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
   }
-  /* fecha de nacimiento: MM/DD/YYYY, las barras se ponen solas y se puede borrar todo de corrido */
-  list.addEventListener('input',function(e){
-    var el=e.target; if(!el.classList||!el.classList.contains('dob')) return;
+  $('qplus').addEventListener('click',function(){ n=Math.min(T.maxTravelers,n+1); update(); });
+  $('qminus').addEventListener('click',function(){ n=Math.max(1,n-1); update(); });
+  [].forEach.call(document.querySelectorAll('button.pay'),function(b){ b.addEventListener('click',function(){ plan=b.dataset.plan; update(); }); });
+  update();
+
+  /* fecha de nacimiento: MM/DD/YYYY, las barras se ponen solas y se borra todo de corrido */
+  $('p1_dob').addEventListener('input',function(e){
     if(e.inputType && e.inputType.indexOf('delete')===0) return;
-    var d=el.value.replace(/\D/g,'').slice(0,8), out=d;
+    var d=this.value.replace(/\D/g,'').slice(0,8), out=d;
     if(d.length>4) out=d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4);
     else if(d.length>2) out=d.slice(0,2)+'/'+d.slice(2);
-    el.value=out;
-  });
-  function setN(v){ n=Math.max(1,Math.min(MAX,v)); q.textContent=n; if(form.classList.contains('open')) render(); }
-  document.getElementById('qplus').addEventListener('click',function(){ setN(n+1); });
-  document.getElementById('qminus').addEventListener('click',function(){ setN(n-1); });
-
-  [].forEach.call(document.querySelectorAll('button.pay'),function(b){
-    b.addEventListener('click',function(){
-      plan=b.dataset.plan;
-      [].forEach.call(document.querySelectorAll('button.pay'),function(x){ var on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
-      if(form.classList.contains('open')) render();
-    });
+    this.value=out;
   });
 
-  reserveBtn.addEventListener('click',function(){
-    form.classList.add('open'); reserveBtn.setAttribute('aria-expanded','true'); render();
-    form.scrollIntoView({behavior:'smooth',block:'start'});
-    setTimeout(function(){ var f=document.getElementById('p1_first'); if(f) f.focus({preventScroll:true}); },400);
-  });
-
+  var form=$('booking'), status=$('bkStatus');
   function ref(){ var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r=''; for(var i=0;i<6;i++) r+=c[Math.floor(Math.random()*c.length)]; return 'EDEN-'+r; }
-  function val(id){ var el=document.getElementById(id); return el?el.value.trim():''; }
+  function val(id){ var el=$(id); return el?el.value.trim():''; }
 
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(!form.checkValidity()){ form.reportValidity(); status.textContent='Please complete the highlighted fields.'; return; }
-    var r=ref(), lines=[];
-    for(var i=1;i<=n;i++){
-      var p='p'+i+'_';
-      lines.push('Traveler '+i+': '+val(p+'first')+' '+val(p+'last')+' | DOB '+val(p+'dob')+' | '+val(p+'state')+', '+val(p+'country')+' | '+val(p+'email')+' | '+val(p+'phone'));
-    }
+    var r=ref();
+    var planLabel = plan==='deposit' ? 'Deposit USD '+T.prices.deposit.toLocaleString('en-US') : 'Full payment USD '+T.prices.full.toLocaleString('en-US');
+    var lead='Main contact: '+val('p1_first')+' '+val('p1_last')+' | DOB '+val('p1_dob')+' | '+val('p1_state')+', '+val('p1_country')+' | '+val('p1_email')+' | '+val('p1_phone');
+    if(n>1) lead+='\n+'+(n-1)+' more traveler'+(n>2?'s':'')+': details to be collected by email';
     var data={
-      'form-name':'booking', booking_ref:r, trip:TRIP, plan:(plan==='deposit'?'Deposit USD 500':'Full payment USD 2,400'),
+      'form-name':'booking', booking_ref:r, trip:T.klaviyoName, plan:planLabel,
       travelers:String(n), lead_name:val('p1_first')+' '+val('p1_last'), lead_email:val('p1_email'), lead_phone:val('p1_phone'),
-      passengers:lines.join('\n'), how_found:val('howFound'), group:val('groupName'), special_requirements:val('specialReq'),
-      terms:document.getElementById('terms').checked?'yes':'no', newsletter:document.getElementById('newsletter').checked?'yes':'no',
+      passengers:lead, how_found:val('howFound'), group:val('groupName'), special_requirements:val('specialReq'),
+      terms:$('terms').checked?'yes':'no', newsletter:$('newsletter').checked?'yes':'no',
       'bot-field':form.querySelector('[name=bot-field]').value
     };
-    try{ sessionStorage.setItem('eden_booking',JSON.stringify({ref:r,plan:plan,n:n,email:data.lead_email})); }catch(err){}
-    var btn=document.getElementById('toPay'); btn.disabled=true; status.textContent='Saving your details…';
+    try{ sessionStorage.setItem('eden_booking',JSON.stringify({ref:r,plan:plan,n:n,email:data.lead_email,trip:ID})); }catch(err){}
+    var btn=$('toPay'); btn.disabled=true; status.textContent='Saving your details…';
 
     function goPay(){
-      var link=STRIPE_LINKS[plan];
-      if(!link){ btn.disabled=false; status.textContent='Details saved (ref '+r+'). Payment links are not connected yet.'; return; }
+      var link=T.stripe[plan];
+      if(!link){ btn.disabled=false; status.textContent='Details saved (ref '+r+'). Payment link not connected yet.'; return; }
       location.href=link+(link.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(r)+'&prefilled_email='+encodeURIComponent(data.lead_email);
     }
     /* Klaviyo: lead del formulario (dispara el flow "completó el form y no pagó") y alta al newsletter si la tildó */
-    var value=PRICES[plan]*n;
+    var value=T.prices[plan]*n;
     try{
       if(window.EDEN){
-        EDEN.event('Booking Form Submitted', data.lead_email, { booking_ref:r, trip:TRIP, plan:data.plan, travelers:n, value_today:value,
+        EDEN.event('Booking Form Submitted', data.lead_email, { booking_ref:r, trip:T.klaviyoName, plan:planLabel, travelers:n, value_today:value,
           how_found:data.how_found, phone:data.lead_phone, group:data.group }, value,
           { first_name:val('p1_first'), last_name:val('p1_last') }).catch(function(){});
         if(data.newsletter==='yes') EDEN.subscribe(data.lead_email, EDEN.LISTS.newsletter, 'Booking form', { first_name:val('p1_first'), last_name:val('p1_last') }).catch(function(){});
       }
       if(window.fbq) fbq('track','InitiateCheckout',{ value:value, currency:'USD', num_items:n });
-      if(window.gtag) gtag('event','begin_checkout',{ value:value, currency:'USD', items:[{ item_name:TRIP+' - '+data.plan, quantity:n }] });
+      if(window.gtag) gtag('event','begin_checkout',{ value:value, currency:'USD', items:[{ item_name:T.klaviyoName+' - '+planLabel, quantity:n }] });
     }catch(err){}
     fetch('/',{ method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(data).toString() })
       .then(goPay).catch(goPay);

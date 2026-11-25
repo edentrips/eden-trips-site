@@ -106,3 +106,88 @@
   .tsec{ padding:70px 20px; }
   .gform .row{ grid-template-columns:1fr; }
 }
+
+/* ===== Pagina unica del viaje (25/11/2026) ===== */
+/* datos clave */
+.t-facts{ padding-top:20px; padding-bottom:40px; }
+.t-facts .tsec-in{ max-width:1200px; }
+.facts{ display:grid; grid-template-columns:repeat(4,1fr); border:var(--line); }
+.fact{ background:var(--card); padding:26px 24px; border-right:var(--line); }
+.fact:last-child{ border-right:none; }
+.fact .k{ font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.55); }
+.fact .v{ font-family:var(--disp); font-size:clamp(28px,3vw,40px); font-weight:700; color:#fff; margin-top:10px; line-height:1.05; }
+.fact .s{ font-family:var(--mono); font-size:13px; color:rgba(255,255,255,0.6); margin-top:8px; }
+.facts-lead{ max-width:70ch !important; margin-top:28px !important; }
+
+/* incluidos */
+.t-inc .tsec-in.t-inc-in{ max-width:1200px; display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); gap:56px; align-items:start; }
+.inc-rows{ border:var(--line); }
+.inc-row{ display:flex; justify-content:space-between; gap:16px; align-items:center; padding:15px 22px; font-family:var(--mono); font-size:14px; color:#fff; border-bottom:var(--line); }
+.inc-row:last-child{ border-bottom:none; }
+.inc-row:nth-child(odd){ background:var(--card); }
+.inc-row .tag{ font-size:12px; letter-spacing:0.08em; color:var(--lime); white-space:nowrap; }
+.inc-row.no{ color:rgba(255,255,255,0.42); }
+.inc-row.no .tag{ color:rgba(255,255,255,0.42); }
+
+/* estadia */
+.t-stay{ background:#0d0d0d; border-top:var(--line); }
+.t-stay .tsec-in{ max-width:1200px; }
+.stay-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:36px; }
+.stay-grid img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:6px; }
+
+/* opiniones */
+.t-rev .tsec-in{ max-width:1200px; }
+.stars{ color:var(--lime); letter-spacing:2px; font-size:18px; }
+.rev-score{ display:flex; align-items:center; gap:12px; margin-top:18px; font-family:var(--mono); font-size:14px; color:rgba(255,255,255,0.8); }
+.rev-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px; }
+.rev{ border:var(--line); background:var(--card); padding:26px 24px; border-radius:8px; display:flex; flex-direction:column; gap:16px; margin:0; }
+.rev blockquote{ font-family:var(--flex); font-size:17px; line-height:1.6; color:#fff; margin:0; flex:1; }
+.rev figcaption{ font-family:var(--mono); font-size:13px; color:#fff; }
+.rev figcaption span{ color:rgba(255,255,255,0.55); }
+
+/* precio */
+.t-price{ background:var(--brown); }
+.t-price .tsec-in{ max-width:1000px; text-align:center; }
+.t-price .lead{ margin-left:auto; margin-right:auto; }
+.tiers-2{ grid-template-columns:1fr 1fr; text-align:left; }
+.tier .btn{ margin-top:22px; }
+.tier.feat{ background:rgba(0,0,0,0.25); }
+.guar{ margin:26px auto 0; max-width:640px; font-family:var(--mono); font-size:13.5px; line-height:1.7; color:#fff; background:rgba(0,0,0,0.28); border-left:3px solid var(--lime); padding:14px 18px; text-align:left; }
+.guar b{ color:var(--lime); font-weight:500; }
+
+/* preguntas frecuentes */
+.t-faq .tsec-in.t-faq-in{ max-width:1200px; display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr); gap:56px; align-items:start; }
+.t-faq .lead a{ color:var(--lime); }
+.faq{ border-top:var(--line); }
+.faq details{ border-bottom:var(--line); }
+.faq summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; gap:16px; padding:20px 2px; font-family:var(--disp); font-size:20px; font-weight:500; color:#fff; }
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary::after{ content:'+'; font-family:var(--mono); font-size:22px; color:var(--lime); line-height:1; transition:transform .2s; }
+.faq details[open] summary::after{ transform:rotate(45deg); }
+.faq details p{ font-family:var(--flex); font-size:15.5px; line-height:1.7; color:rgba(255,255,255,0.75); padding:0 2px 20px; max-width:62ch; }
+.faq details p a{ color:var(--lime); }
+
+/* cierre */
+.t-final{ text-align:center; border-top:var(--line); }
+.t-final .lead{ margin-left:auto; margin-right:auto; }
+
+/* barra fija de reserva */
+.book-bar{ position:fixed; left:0; right:0; bottom:0; z-index:80; background:rgba(10,10,10,0.92); backdrop-filter:blur(10px); border-top:1px solid rgba(255,255,255,0.15); transform:translateY(110%); transition:transform .3s ease; }
+.book-bar.on{ transform:none; }
+.bb-in{ max-width:1200px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.bb-txt{ display:flex; flex-direction:column; gap:2px; font-family:var(--mono); font-size:13px; color:rgba(255,255,255,0.7); }
+.bb-txt b{ font-family:var(--disp); font-size:18px; font-weight:700; color:#fff; }
+
+@media(max-width:1000px){
+  .facts{ grid-template-columns:1fr 1fr; }
+  .fact:nth-child(2){ border-right:none; }
+  .fact:nth-child(-n+2){ border-bottom:var(--line); }
+  .t-inc .tsec-in.t-inc-in,.t-faq .tsec-in.t-faq-in{ grid-template-columns:1fr; gap:32px; }
+  .stay-grid{ grid-template-columns:1fr 1fr; }
+  .rev-grid{ grid-template-columns:1fr; }
+}
+@media(max-width:640px){
+  .tiers-2{ grid-template-columns:1fr; }
+  .bb-txt span{ display:none; }
+  .bb-in{ padding:10px 16px; }
+}
