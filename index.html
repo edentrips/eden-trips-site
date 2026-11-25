@@ -25,8 +25,8 @@
 .hb-step .k{ font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:2px; }
 .hero-bar .col{ font-family:var(--mono); font-size:16px; line-height:24px; color:#fff; }
 .hero-cta{ position:absolute; right:35px; bottom:6.9%; z-index:20; display:flex; flex-direction:column; align-items:stretch; gap:8px; }
-.hero-cta .btn{ justify-content:center; font-size:13.5px; letter-spacing:0.08em; padding:9px 22px; white-space:nowrap; flex-shrink:0; }
-.hero-cta .btn-outline{ border-width:1px; }
+.hero-cta .btn,.enc-ctas .btn{ justify-content:center; font-size:14px; letter-spacing:0.08em; padding:10px 22px; white-space:nowrap; flex-shrink:0; }
+.hero-cta .btn-outline,.enc-ctas .btn-outline{ border-width:1.5px; }
 
 /* ============ 2. ENCOUNTERS 1440×1000 ============ */
 @media(max-width:640px){
@@ -35,7 +35,7 @@
   .hb-step{ font-size:12px; line-height:17px; }
   .hb-top{ font-size:9.5px; }
   .hero-cta{ left:20px; bottom:28px; flex-wrap:wrap; }
-  .hero-cta .btn{ font-size:12px; padding:8px 16px; }
+  .hero-cta .btn,.enc-ctas .btn{ font-size:12.5px; padding:9px 18px; }
 }
 #encounters{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:120px 24px; }
 #encounters .stage-bg{ background-image:url('img/home-encounters.webp'); }
@@ -127,8 +127,8 @@
   </div>
 
   <div class="hero-cta">
-    <a href="book-your-place.html?trip=itamambuca-2027" class="btn btn-lime">BOOK YOUR SPOT</a>
-    <a href="trips.html" class="btn btn-outline">ALL OUR TRIPS</a>
+    <a href="book-your-place.html?trip=itamambuca-2027" class="btn btn-lime">BOOK YOUR SPOT ↗</a>
+    <a href="trips.html" class="btn btn-outline">ALL OUR TRIPS ↗</a>
   </div>
 </section>
 
