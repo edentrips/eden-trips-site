@@ -225,3 +225,8 @@
   .bb-in .btn{ width:100%; justify-content:center; }
 }
 @media(max-width:820px){ .tp-sym{ width:84px; margin-bottom:8px; } }
+@media(max-width:1100px){
+  .tp-sym{ position:absolute; right:0; top:0; width:72px; margin:0; }
+  #trip{ padding-top:48px; }
+}
+@media(max-width:820px){ .tp-sym{ width:60px; } }
