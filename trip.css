@@ -201,3 +201,26 @@
 .t-week .day p{ max-width:none; }
 @media(max-width:900px){ .t-week .day{ grid-template-columns:1fr; } }
 .t-week .t-fine{ text-align:center; }
+
+/* ---- Mobile (25/11/2026) ---- */
+.t-gal .gallery{ grid-auto-flow:dense; }
+@media(max-width:700px){
+  .tsec{ padding:56px 20px; }
+  #glimpse{ padding-bottom:56px; }
+  .gl-h{ padding:24px 0; }
+  .gl-cards .ph{ aspect-ratio:4/3; }
+  .facts{ grid-template-columns:1fr 1fr; }
+  .fact{ padding:18px 16px; min-width:0; }
+  .fact .v{ font-size:24px; }
+  .fact .k,.fact .s{ font-size:11px; }
+  .inc-card{ padding:26px 22px; }
+  .inc-amt{ text-align:left; }
+  .inc-price{ flex-direction:column; align-items:flex-start; gap:6px; }
+  .inc-note{ font-size:13px; }
+  .t-gal .gallery{ grid-auto-rows:140px; gap:6px; }
+  .t-ctas{ flex-direction:column; align-items:stretch; }
+  .t-ctas .btn{ justify-content:center; text-align:center; }
+  .bb-txt{ display:none; }
+  .bb-in{ padding:10px 14px; }
+  .bb-in .btn{ width:100%; justify-content:center; }
+}

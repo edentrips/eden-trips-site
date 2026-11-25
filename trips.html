@@ -139,7 +139,8 @@
   .trip,.trip:nth-child(even){ grid-template-columns:1fr; }
   .trip:nth-child(even) .t-media{ order:0; }
   .t-media{ min-height:340px; }
-  .soon-row{ grid-template-columns:1fr; }
+  .soon-row{ grid-template-columns:minmax(0,1fr); }
+  .trip,.trip > *{ min-width:0; }
   .v-wrap,.why-wrap{ grid-template-columns:1fr; gap:36px; }
   .steps{ grid-template-columns:1fr; }
   .step,.step + .step{ padding:28px 0; border-left:none; border-bottom:var(--line); }
@@ -183,8 +184,9 @@
 .soon-row .trip .t-media{ min-height:220px; }
 .soon-row .trip .t-body{ justify-content:center; }
 @media(max-width:760px){
-  #trips .trip,#trips .trip:nth-child(even),.soon-row .trip,.soon-row .trip:nth-child(even){ grid-template-columns:1fr; }
-  #trips .t-media{ min-height:0; aspect-ratio:16/10; }
+  #trips .trip,#trips .trip:nth-child(even),.soon-row .trip,.soon-row .trip:nth-child(even){ grid-template-columns:minmax(0,1fr); }
+  #trips .trip > *{ min-width:0; }
+  #trips .t-media,#trips .trip:nth-child(even) .t-media,.soon-row .trip .t-media{ min-height:0; aspect-ratio:16/10; }
   #trips .t-body{ padding:20px; }
   #trips .t-body h2{ font-size:28px; }
 }
