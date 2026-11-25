@@ -195,3 +195,9 @@
 .facts-guar{ margin:22px 0 0; background:rgba(255,255,255,0.05); }
 .t-rev{ background:linear-gradient(180deg,#14160f 0%,#0f100b 100%); border-top:1px solid rgba(201,226,57,0.28); border-bottom:1px solid rgba(201,226,57,0.28); }
 .t-rev .rev{ background:rgba(255,255,255,0.035); border-color:rgba(255,255,255,0.14); }
+.t-week .tsec-in{ max-width:1000px; }
+.t-week .lbl,.t-week h2{ text-align:center; }
+.t-week .day{ grid-template-columns:100px 230px 1fr; }
+.t-week .day p{ max-width:none; }
+@media(max-width:900px){ .t-week .day{ grid-template-columns:1fr; } }
+.t-week .t-fine{ text-align:center; }
