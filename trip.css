@@ -224,3 +224,4 @@
   .bb-in{ padding:10px 14px; }
   .bb-in .btn{ width:100%; justify-content:center; }
 }
+@media(max-width:820px){ .tp-sym{ width:84px; margin-bottom:8px; } }
