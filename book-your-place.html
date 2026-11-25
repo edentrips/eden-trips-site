@@ -16,7 +16,7 @@ body{ background:var(--black); }
 .co-back{ position:relative; z-index:5; display:inline-flex; align-items:center; gap:8px; margin:8px 0 0 35px; font-family:var(--mono); font-size:13px; color:#fff; border:1px solid rgba(255,255,255,0.25); padding:8px 14px; border-radius:100px; transition:all .2s; }
 .co-back:hover{ border-color:var(--lime); color:var(--lime); }
 
-.co{ max-width:1180px; margin:0 auto; padding:34px 20px 100px; display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:clamp(28px,4vw,56px); align-items:start; }
+.co{ max-width:1180px; margin:0 auto; padding:34px 20px 100px; display:grid; grid-template-columns:380px minmax(0,1fr); gap:clamp(28px,4vw,56px); align-items:start; }
 
 /* encabezado y pasos */
 .co-steps{ display:flex; gap:10px; flex-wrap:wrap; font-family:var(--mono); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.5); }
@@ -85,7 +85,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
 .policy a{ color:var(--lime); }
 
 /* resumen */
-.sum-col{ position:sticky; top:24px; }
+.sum-col{ position:sticky; top:24px; order:-1; }
 .sum{ background:var(--brown); border:var(--line); border-radius:10px; overflow:hidden; }
 .sum-img{ aspect-ratio:16/9; background:#2a2320 center/cover no-repeat; }
 .sum-in{ padding:22px 22px 24px; }
@@ -108,7 +108,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
 
 @media(max-width:1000px){
   .co{ grid-template-columns:1fr; }
-  .sum-col{ position:relative; top:0; }
+  .sum-col{ position:relative; top:0; order:0; }
   .sum-img{ aspect-ratio:21/9; }
 }
 @media(max-width:640px){
