@@ -339,7 +339,8 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
     var btn=$('toPay'); btn.disabled=true; status.textContent='Saving your details…';
 
     function goPay(){
-      var link=T.stripe[plan];
+      var codes=T.stripe[plan]||{}, code=typeof codes==='string'?null:codes[n];
+      var link=typeof codes==='string'?codes:(code?'https://buy.stripe.com/'+code:null);
       if(!link){ btn.disabled=false; status.textContent='Details saved (ref '+r+'). Payment link not connected yet.'; return; }
       location.href=link+(link.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(r)+'&prefilled_email='+encodeURIComponent(data.lead_email);
     }
