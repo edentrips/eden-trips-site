@@ -78,6 +78,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
 .to-pay{ width:100%; margin-top:24px; font-family:var(--mono); font-size:16px; font-weight:500; background:var(--lime); color:#000; border:none; border-radius:8px; height:58px; cursor:pointer; transition:opacity .2s; }
 .to-pay:hover{ opacity:.92; }
 .to-pay:disabled{ opacity:.6; cursor:wait; }
+.pay-ach{ margin:10px auto 0; max-width:520px; text-align:center; font-family:var(--mono); font-size:12px; line-height:1.6; color:rgba(255,255,255,0.55); }
 .pay-trust{ display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:14px; font-family:var(--mono); font-size:12px; color:rgba(255,255,255,0.6); }
 .bk-status{ font-family:var(--mono); font-size:13px; color:var(--lime); margin-top:12px; min-height:1em; text-align:center; }
 .bk-hp{ position:absolute; left:-9999px; }
@@ -211,7 +212,8 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
       <input class="bk-hp" type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <button type="submit" class="to-pay" id="toPay">Continue to secure payment ↗</button>
-      <div class="pay-trust"><span>🔒 Secure payment with Stripe</span><span>Card · Apple Pay · Google Pay</span></div>
+      <div class="pay-trust"><span>🔒 Secure payment with Stripe</span><span>Card · Apple Pay · Google Pay · US bank account</span></div>
+      <p class="pay-ach">Paying with a US bank account (ACH) has lower fees. Bank payments can take up to 4 business days to confirm - we'll email you as soon as yours clears.</p>
       <div class="bk-status" id="bkStatus" role="status" aria-live="polite"></div>
       <p class="policy">Cancellation: 90+ days before departure, only the deposit is kept. 60-89 days: 25% of the total. 30-59 days: 50%. 15-29 days: 75%. 14 days or less: no refund. Full policy in our <a href="terms-conditions.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</p>
     </div>
