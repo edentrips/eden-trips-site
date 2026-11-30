@@ -10,7 +10,14 @@
 
   // mobile menu
   var t = document.getElementById('navtoggle'), l = document.getElementById('navlinks');
-  if (t && l) t.addEventListener('click', function(){ l.classList.toggle('open'); });
+  if (t && l) {
+    t.addEventListener('click', function(e){ e.stopPropagation(); l.classList.toggle('open'); });
+    // close when tapping anywhere outside the menu, or on a link inside it
+    document.addEventListener('click', function(e){
+      if (l.classList.contains('open') && (!l.contains(e.target) || e.target.closest('a'))) l.classList.remove('open');
+    });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') l.classList.remove('open'); });
+  }
 
   // reveal on scroll
   function reveal(){
