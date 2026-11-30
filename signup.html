@@ -115,7 +115,7 @@ body{ background:#000; }
 
         <label class="chk"><input type="checkbox" name="consent" id="cs" required><span>I agree to receive emails from EDEN and accept the <a href="privacy-policy.html" target="_blank">Privacy Policy</a>. Unsubscribe anytime.</span></label>
 
-        <button type="submit" class="btn btn-lime">Join the list ↗</button>
+        <button type="submit" class="btn btn-lime">Join the list</button>
         <div class="err" id="err">Please add your name, a valid email and accept the policy.</div>
         <p class="fine">No spam. Ever.</p>
       </form>
@@ -125,8 +125,8 @@ body{ background:#000; }
         <h2>You're <b>in.</b></h2>
         <p class="sub">Check your inbox — your extra discount is on its way. Want to talk dates now?</p>
         <div class="btns">
-          <a href="https://calendly.com/eden-trips-info/30min" target="_blank" rel="noopener" class="btn btn-lime">Book a call ↗</a>
-          <a href="trips.html" class="btn btn-outline">See our trips ↗</a>
+          <a href="https://calendly.com/eden-trips-info/30min" target="_blank" rel="noopener" class="btn btn-lime">Book a call</a>
+          <a href="trips.html" class="btn btn-outline">See our trips</a>
         </div>
       </div>
     </div>
@@ -184,8 +184,8 @@ body{ background:#000; }
         body: JSON.stringify(payload)
       }).then(function(r){
         if (r.ok || r.status === 202) { success(); }
-        else { btn.disabled = false; btn.textContent = 'Join the list ↗'; err.textContent = 'Something went wrong. Please try again.'; err.style.display = 'block'; }
-      }).catch(function(){ btn.disabled = false; btn.textContent = 'Join the list ↗'; err.textContent = 'Connection error. Please try again.'; err.style.display = 'block'; });
+        else { btn.disabled = false; btn.textContent = 'Join the list'; err.textContent = 'Something went wrong. Please try again.'; err.style.display = 'block'; }
+      }).catch(function(){ btn.disabled = false; btn.textContent = 'Join the list'; err.textContent = 'Connection error. Please try again.'; err.style.display = 'block'; });
     } else {
       var body = Object.keys(data).map(function(k){ return k+': '+data[k]; }).join('\n');
       window.open('mailto:'+FALLBACK_EMAIL+'?subject='+encodeURIComponent('New sign up — '+data.first_name)+'&body='+encodeURIComponent(body), '_self');
