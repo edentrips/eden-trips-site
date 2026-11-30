@@ -17,7 +17,11 @@
     --brown:#615048;
     --offwhite:#FDFDFD;
     --rule:#E2DEDB;
+    --gutter:20px;
+    --maxw:1240px;
+    --px:max(var(--gutter), calc((100% - var(--maxw)) / 2));
   }
+  @media (min-width:641px){ :root{ --gutter:32px; } }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
@@ -58,9 +62,9 @@
     position:relative;
     z-index:1;
     width:100%;
-    max-width:1080px;
-    margin:0 auto;
-    padding:56px 28px 46px;
+    max-width:none;
+    margin:0;
+    padding:56px var(--px) 46px;
   }
   .hero img.mark{
     width:132px;
@@ -101,9 +105,9 @@
 
   /* ---------- cuerpo ---------- */
   main{
-    max-width:1080px;
-    margin:0 auto;
-    padding:0 28px;
+    max-width:none;
+    margin:0;
+    padding:0 var(--px);
   }
   .intro{
     display:grid;
@@ -154,11 +158,11 @@
   footer{
     background:var(--black);
     color:#fff;
-    padding:40px 28px 26px;
+    padding:40px var(--px) 26px;
   }
   .foot-inner{
-    max-width:1080px;
-    margin:0 auto;
+    max-width:none;
+    margin:0;
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -176,8 +180,8 @@
   .foot-links a{color:#fff;text-decoration:none;display:block;}
   .foot-links a:hover{text-decoration:underline;}
   .legal{
-    max-width:1080px;
-    margin:26px auto 0;
+    max-width:none;
+    margin:26px 0 0;
     padding-top:16px;
     border-top:1px solid #2E2C2C;
     font-family:"Courier New",Courier,monospace;

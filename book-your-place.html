@@ -13,10 +13,10 @@
 <style>
 body{ background:var(--black); }
 .byp-nav{ position:relative; background:var(--black); }
-.co-back{ position:relative; z-index:5; display:inline-flex; align-items:center; gap:8px; margin:8px 0 0 35px; font-family:var(--mono); font-size:13px; color:#fff; border:1px solid rgba(255,255,255,0.25); padding:8px 14px; border-radius:100px; transition:all .2s; }
+.co-back{ position:relative; z-index:5; display:inline-flex; align-items:center; gap:8px; margin:8px 0 0 var(--px); font-family:var(--mono); font-size:13px; color:#fff; border:1px solid rgba(255,255,255,0.25); padding:8px 14px; border-radius:100px; transition:all .2s; }
 .co-back:hover{ border-color:var(--lime); color:var(--lime); }
 
-.co{ max-width:1180px; margin:0 auto; padding:34px 20px 100px; display:grid; grid-template-columns:380px minmax(0,1fr); gap:clamp(28px,4vw,56px); align-items:start; }
+.co{ max-width:none; margin:0; padding:34px var(--px) 100px; display:grid; grid-template-columns:380px minmax(0,1fr); gap:clamp(28px,4vw,56px); align-items:start; }
 
 /* encabezado y pasos */
 .co-steps{ display:flex; gap:10px; flex-wrap:wrap; font-family:var(--mono); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.5); }
@@ -113,7 +113,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
   .sum-img{ aspect-ratio:21/9; }
 }
 @media(max-width:640px){
-  .co-back{ margin-left:20px; }
+  .co-back{ margin-left:var(--px); }
   .co{ padding-top:20px; }
   .blk{ padding:22px 16px 24px; }
   .pay-cards,.bk-grid{ grid-template-columns:1fr; }
