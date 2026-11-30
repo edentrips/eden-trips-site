@@ -361,5 +361,18 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
   });
 })();
 </script>
+<script>
+/* Tarjeta resumen: si es más alta que la pantalla, se desplaza con la página hasta mostrar el final y recién ahí queda fija */
+(function(){
+  var col=document.querySelector('.sum-col'); if(!col) return;
+  function fit(){
+    if(window.innerWidth<=1000){ col.style.top=''; return; }
+    var gap=24, h=col.offsetHeight, vh=window.innerHeight;
+    col.style.top = (h+gap*2>vh ? (vh-h-gap) : gap)+'px';
+  }
+  fit(); window.addEventListener('resize',fit); window.addEventListener('load',fit);
+  if(window.ResizeObserver) new ResizeObserver(fit).observe(col);
+})();
+</script>
 </body>
 </html>
