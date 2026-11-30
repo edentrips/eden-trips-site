@@ -23,15 +23,6 @@
 .h-stats div{ font-family:var(--mono); font-size:13px; color:rgba(255,255,255,0.65); }
 .h-stats b{ display:block; font-family:var(--disp); font-size:28px; font-weight:700; color:#fff; }
 
-/* ---- FINDER ---- */
-#finder{ position:sticky; top:0; z-index:40; background:rgba(0,0,0,0.92); backdrop-filter:blur(12px); border-bottom:var(--line); }
-.f-wrap{ max-width:none; margin:0; padding:14px var(--px); display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-.f-wrap .q{ font-family:var(--mono); font-size:13px; color:rgba(255,255,255,0.55); margin-right:6px; white-space:nowrap; flex-shrink:0; }
-.chip{ font-family:var(--mono); font-size:13px; color:#fff; background:transparent; border:1px solid rgba(255,255,255,0.28); padding:7px 15px; border-radius:100px; cursor:pointer; transition:all .18s; white-space:nowrap; flex-shrink:0; }
-.chip:hover{ border-color:var(--lime); }
-.chip.on{ background:var(--lime); border-color:var(--lime); color:#000; }
-.f-count{ margin-left:auto; font-family:var(--mono); font-size:13px; color:rgba(255,255,255,0.55); }
-
 /* ---- TRIP CARDS ---- */
 #trips{ max-width:none; margin:0; padding:56px var(--px) 40px; display:flex; flex-direction:column; gap:28px; }
 .trip{ display:grid; grid-template-columns:1.35fr 1fr; background:#0d0d0d; border:var(--line); min-height:560px; transition:border-color .3s; }
@@ -132,8 +123,6 @@
 .m-sticky{ display:none; }
 
 @media(max-width:1000px){
-  .f-wrap{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
-  .f-wrap::-webkit-scrollbar{ display:none; }
   .h-in{ flex-direction:column; align-items:flex-start; gap:28px; }
   #hero{ height:auto; max-height:none; min-height:480px; padding-top:140px; }
   .trip,.trip:nth-child(even){ grid-template-columns:1fr; }
@@ -146,8 +135,7 @@
   .step,.step + .step{ padding:28px 0; border-left:none; border-bottom:var(--line); }
 }
 @media(max-width:700px){
-  .h-in,.f-wrap,#trips,#vsl,#how,#why,#final{ padding-left:var(--px); padding-right:var(--px); }
-  .f-count{ display:none; }
+  .h-in,#trips,#vsl,#how,#why,#final{ padding-left:var(--px); padding-right:var(--px); }
   .t-facts{ grid-template-columns:1fr 1fr; }
   .t-facts > div:nth-child(3){ grid-column:span 2; border-left:none; border-top:var(--line); }
   .t-media .thumbs i{ width:56px; height:42px; }
@@ -236,19 +224,6 @@
     </div>
   </div>
 </section>
-
-<!-- FINDER -->
-<div id="finder">
-  <div class="f-wrap">
-    <span class="q">I'm looking for</span>
-    <button class="chip on" data-f="all">All trips</button>
-    <button class="chip" data-f="open">Open now</button>
-    <button class="chip" data-f="ocean">Ocean &amp; surf</button>
-    <button class="chip" data-f="mountain">Mountain</button>
-    <button class="chip" data-f="group">Private groups</button>
-    <span class="f-count" id="fcount">4 trips</span>
-  </div>
-</div>
 
 <!-- TRIPS -->
 <section id="trips">
@@ -380,16 +355,6 @@
 <script src="site.js"></script>
 <script>
 (function(){
-  // filters
-  var chips=[].slice.call(document.querySelectorAll('.chip')), trips=[].slice.call(document.querySelectorAll('#trips .trip')), count=document.getElementById('fcount');
-  chips.forEach(function(c){ c.addEventListener('click',function(){
-    chips.forEach(function(x){ x.classList.remove('on'); }); c.classList.add('on');
-    var f=c.dataset.f, n=0;
-    trips.forEach(function(t){ var ok = f==='all' || (' '+t.dataset.tags+' ').indexOf(' '+f+' ')>-1; t.classList.toggle('hide',!ok); if(ok) n++; });
-    var row=document.querySelector('.soon-row'); row.style.display = row.querySelectorAll('.trip:not(.hide)').length ? '' : 'none';
-    count.textContent = n + (n===1?' trip':' trips');
-  }); });
-
   // notify forms -> Klaviyo (lista newsletter-web, con el viaje de interés)
   document.querySelectorAll('.notify').forEach(function(f){ f.addEventListener('submit',function(e){
     e.preventDefault();
