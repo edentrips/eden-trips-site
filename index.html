@@ -59,13 +59,13 @@
 .bz-body .btn{ margin-top:34px; font-size:19px; }
 
 /* ============ 4. SECCIÓN LIMA 1440×1000 ============ */
-#lime{ background:var(--lime); color:#000; min-height:1000px; position:relative; overflow:hidden; padding:30px 30px 60px; display:flex; flex-direction:column; }
-.lm-copy{ position:relative; z-index:2; max-width:897px; }
-.lm-copy p{ font-family:var(--flex); font-size:clamp(28px,3.9vw,56px); font-weight:400; line-height:1.18; letter-spacing:-0.015em; color:#000; }
+#lime{ background:var(--lime); color:#000; position:relative; overflow:hidden; padding:100px 35px; display:grid; grid-template-columns:minmax(0,760px) auto; grid-template-areas:'copy sym' 'btn sym'; justify-content:center; align-items:center; column-gap:clamp(40px,5vw,80px); row-gap:36px; }
+.lm-copy{ position:relative; z-index:2; grid-area:copy; align-self:end; }
+.lm-copy p{ font-family:var(--flex); font-size:clamp(26px,2.9vw,42px); font-weight:400; line-height:1.18; letter-spacing:-0.015em; color:#000; }
 .lm-copy p b{ font-weight:700; }
-.lm-copy p + p{ margin-top:56px; }
-.lm-sym{ position:absolute; z-index:1; right:min(8%,120px); top:36%; width:min(535px,52vw); }
-#lime .btn{ position:relative; z-index:2; align-self:flex-start; margin-top:auto; }
+.lm-copy p + p{ margin-top:28px; }
+.lm-sym{ grid-area:sym; width:clamp(200px,20vw,300px); height:auto; }
+#lime .btn{ position:relative; z-index:2; grid-area:btn; align-self:start; justify-self:start; }
 
 @media(max-width:1000px){
   .hero-bar{ left:25px; width:min(560px, calc(100% - 50px)); bottom:calc(6.9% + 54px); }
@@ -73,9 +73,9 @@
   #brazil{ grid-template-columns:1fr; min-height:0; }
   .bz-img{ min-height:52vh; }
   .bz-body{ padding:64px 24px; }
-  #lime{ min-height:0; padding:56px 20px; }
-  .lm-sym{ position:relative; right:auto; top:auto; width:min(320px,64vw); margin:44px 0 36px auto; }
-  #lime .btn{ margin-top:0; }
+  #lime{ display:flex; flex-direction:column; align-items:flex-start; padding:70px 20px; row-gap:0; }
+  .lm-sym{ order:-1; width:min(150px,36vw); margin:0 0 32px; }
+  #lime .btn{ margin-top:32px; align-self:flex-start; }
   .enc p{ margin-top:40px; }
   .enc p + p{ margin-top:28px; }
   .enc-ctas{ margin-top:40px; }
@@ -108,7 +108,7 @@
   #reviews .cta{ text-align:center; }
   #lime{ align-items:center; text-align:center; }
   .lm-copy p{ text-align:center; }
-  .lm-sym{ margin:44px auto 36px; }
+  .lm-sym{ margin:0 auto 28px; }
   #lime .btn{ align-self:center; }
   .f-contact{ left:0; right:0; display:flex; flex-direction:column; align-items:center; }
   .f-contact a{ padding-left:0; }
