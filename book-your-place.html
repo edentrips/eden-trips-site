@@ -13,7 +13,7 @@
 <style>
 body{ background:var(--black); }
 .byp-nav{ position:relative; background:var(--black); }
-.co-back{ position:relative; z-index:5; display:inline-flex; align-items:center; gap:8px; margin:8px 0 0 35px; font-family:var(--mono); font-size:13px; color:#fff; border:1px solid rgba(255,255,255,0.25); padding:8px 14px; border-radius:100px; transition:all .2s; }
+.co-back{ position:relative; z-index:5; display:inline-flex; align-items:center; gap:8px; margin:8px 0 0 35px; font-family:var(--mono); font-size:13px; color:#fff; border:1px solid rgba(255,255,255,0.25); padding:8px 14px; border-radius:4px; transition:all .2s; }
 .co-back:hover{ border-color:var(--lime); color:var(--lime); }
 
 .co{ max-width:1180px; margin:0 auto; padding:34px 20px 100px; display:grid; grid-template-columns:380px minmax(0,1fr); gap:clamp(28px,4vw,56px); align-items:start; }
@@ -49,7 +49,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
 .qty-row{ display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-top:24px; }
 .qty-row .k{ font-family:var(--mono); font-size:13px; color:#fff; }
 .qty-row .k span{ display:block; font-size:12px; color:rgba(255,255,255,0.55); margin-top:4px; }
-.stepper{ display:flex; align-items:center; border:1.5px solid rgba(255,255,255,0.55); border-radius:6px; background:rgba(255,255,255,0.06); overflow:hidden; }
+.stepper{ display:flex; align-items:center; border:1.5px solid rgba(255,255,255,0.55); border-radius:4px; background:rgba(255,255,255,0.06); overflow:hidden; }
 .stepper button{ width:52px; height:52px; background:transparent; border:none; color:var(--lime); font-size:24px; font-weight:500; cursor:pointer; transition:background .2s; }
 .stepper button:hover{ background:rgba(201,226,57,0.14); }
 .stepper button:disabled{ color:rgba(255,255,255,0.25); cursor:default; background:transparent; }
@@ -75,7 +75,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
 .chk{ display:flex; gap:10px; align-items:flex-start; font-family:var(--mono); font-size:13px; line-height:1.6; color:rgba(255,255,255,0.82); cursor:pointer; }
 .chk input{ margin-top:4px; accent-color:#C9E239; width:17px; height:17px; flex:0 0 auto; }
 .chk a{ color:var(--lime); }
-.to-pay{ width:100%; margin-top:24px; font-family:var(--mono); font-size:16px; font-weight:500; background:var(--lime); color:#000; border:none; border-radius:8px; height:58px; cursor:pointer; transition:opacity .2s; }
+.to-pay{ width:100%; margin-top:24px; font-family:var(--mono); font-size:16px; font-weight:500; background:var(--lime); color:#000; border:none; border-radius:4px; height:58px; cursor:pointer; transition:opacity .2s; }
 .to-pay:hover{ opacity:.92; }
 .to-pay:disabled{ opacity:.6; cursor:wait; }
 .pay-ach{ margin:10px auto 0; max-width:520px; text-align:center; font-family:var(--mono); font-size:12px; line-height:1.6; color:rgba(255,255,255,0.55); }
