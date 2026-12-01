@@ -119,7 +119,7 @@ footer{ position:relative; }
 
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:900px){
-  nav{ padding:16px var(--px); }
+  nav{ padding:calc(var(--px) + 10px) var(--px) 16px; align-items:center; }
   .logo img{ width:150px; height:40px; }
   .navtoggle{ display:block; }
   .navlinks{ display:none; position:absolute; top:100%; right:var(--px); flex-direction:column; align-items:stretch; background:rgba(0,0,0,0.95); backdrop-filter:blur(14px); padding:10px; border-radius:8px; min-width:190px; }
