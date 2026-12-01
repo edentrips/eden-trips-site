@@ -130,3 +130,14 @@ footer{ position:relative; }
   .f-badge{ width:64px; bottom:38px; }
   .f-contact{ top:30px; font-size:14px; line-height:26px; }
 }
+
+/* ---------- MOBILE: ritmo vertical parejo (56px por sección) ---------- */
+@media(max-width:640px){
+  html body #encounters{ min-height:0; padding:72px var(--px); }
+  html body .bz-img{ min-height:44vh; }
+  html body .bz-body{ padding:56px var(--px); }
+  html body #reviews, html body #lime{ padding-top:56px; padding-bottom:56px; }
+  html body #how, html body #why, html body #final, html body #pursuit, html body #next{ padding-top:56px; padding-bottom:56px; }
+  html body .co{ padding-bottom:56px; }
+  html body .f-main{ min-height:440px; }
+}
