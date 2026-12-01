@@ -133,7 +133,7 @@ footer{ position:relative; }
 
 /* ---------- MOBILE: ritmo vertical parejo (56px por sección) ---------- */
 @media(max-width:640px){
-  html body #encounters{ min-height:0; padding:72px var(--px); }
+  html body #encounters{ min-height:0; padding:104px var(--px); }
   html body .bz-img{ min-height:44vh; }
   html body .bz-body{ padding:56px var(--px); }
   html body #reviews, html body #lime{ padding-top:56px; padding-bottom:56px; }
