@@ -243,7 +243,8 @@
 @media(max-width:820px){ .tp-slider{ display:none; } }
 
 /* ---- GLIMPSE: carrusel a ancho completo ---- */
-.t-glimpse{ padding-left:0; padding-right:0; }
+.t-glimpse{ padding-left:0; padding-right:0; padding-top:20px; }
+@media(max-width:820px){ #trip{ padding-bottom:40px; } .t-glimpse{ padding-top:8px; } .t-glimpse .gl-slider{ margin-top:24px; } }
 .t-glimpse .tsec-in{ padding:0 var(--px); }
 .t-glimpse .lead{ max-width:none; margin-top:12px; }
 .t-glimpse .gl-slider{ display:block; margin:36px var(--px) 0; border-radius:8px; aspect-ratio:auto; height:clamp(320px,68vh,720px); }
