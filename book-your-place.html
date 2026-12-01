@@ -166,7 +166,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
           <span class="radio"></span>
           <div class="lbl">Pay in full</div>
           <div class="amt"><s class="was" data-price="full">USD 2,400</s> <span data-price="payInFull">USD 2,300</span> <small>/ person</small></div>
-          <div class="txt"><span class="save" data-save>Save USD 100 per person.</span> Everything paid upfront, no follow-up payments.</div>
+          <div class="txt"><span class="save" data-save>Save USD 100 per person paying now.</span> Everything paid upfront, no follow-up payments.</div>
         </button>
       </div>
       <div class="qty-row">
@@ -298,7 +298,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
 
   function today(p){ return p==='full' ? (T.prices.payInFull||T.prices.full) : T.prices[p]; }
   var off=T.prices.full-(T.prices.payInFull||T.prices.full);
-  [].forEach.call(document.querySelectorAll('[data-save]'),function(el){ el.textContent='Save '+money(off)+' per person.'; el.style.display=off>0?'':'none'; });
+  [].forEach.call(document.querySelectorAll('[data-save]'),function(el){ el.textContent='Save '+money(off)+' per person paying now.'; el.style.display=off>0?'':'none'; });
   if(!(off>0)) [].forEach.call(document.querySelectorAll('.was'),function(el){ el.style.display='none'; });
   function update(){
     $('qty').textContent = n;
