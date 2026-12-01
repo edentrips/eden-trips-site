@@ -59,12 +59,12 @@
 .bz-body .btn{ margin-top:34px; font-size:19px; }
 
 /* ============ 4. SECCIÓN LIMA 1440×1000 ============ */
-#lime{ background:var(--lime); color:#000; position:relative; overflow:hidden; padding:100px var(--px); display:flex; flex-direction:column; align-items:center; text-align:center; }
+#lime{ background:var(--lime); color:#000; position:relative; overflow:hidden; padding:100px var(--px); display:flex; flex-direction:column; align-items:flex-start; text-align:left; }
 .lm-copy{ position:relative; z-index:2; }
 .lm-copy p{ font-family:var(--flex); font-size:clamp(26px,2.9vw,42px); font-weight:400; line-height:1.18; letter-spacing:-0.015em; color:#000; }
 .lm-copy p b{ font-weight:700; }
 .lm-copy p + p{ margin-top:28px; }
-.lm-sym{ width:clamp(200px,20vw,300px); height:auto; margin:48px auto; }
+.lm-sym{ width:clamp(200px,20vw,300px); height:auto; margin:48px 0; }
 #lime .btn{ position:relative; z-index:2; }
 
 @media(max-width:1000px){
@@ -74,7 +74,7 @@
   .bz-img{ min-height:52vh; }
   .bz-body{ padding:64px 24px; }
   #lime{ padding:70px var(--px); }
-  .lm-sym{ width:min(170px,42vw); margin:36px auto; }
+  .lm-sym{ width:min(170px,42vw); margin:36px 0; }
   .enc p{ margin-top:40px; }
   .enc p + p{ margin-top:28px; }
   .enc-ctas{ margin-top:40px; }
@@ -105,9 +105,9 @@
   #reviews .score{ justify-content:center; flex-wrap:wrap; text-align:center; row-gap:4px; }
   #reviews figure{ text-align:center; align-items:center; }
   #reviews .cta{ text-align:center; }
-  #lime{ align-items:center; text-align:center; }
-  .lm-copy p{ text-align:center; }
-  #lime .btn{ align-self:center; }
+  #lime{ align-items:flex-start; text-align:left; }
+  .lm-copy p{ text-align:left; }
+  #lime .btn{ align-self:flex-start; }
   .f-contact{ left:0; right:0; display:flex; flex-direction:column; align-items:center; }
   .f-contact a{ padding-left:0; }
   .f-bar{ justify-content:center; text-align:center; }
