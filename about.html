@@ -60,6 +60,23 @@
   .cards{ grid-template-columns:1fr; gap:36px; }
   #pursuit,#next{ padding-left:var(--px); padding-right:var(--px); }
 }
+
+/* ---- WHO WE ARE (founders) - borrador: solo se ve en la vista previa (dev--) hasta cargar fotos y textos ---- */
+#team{ background:#0d0d0d; border-top:1px solid rgba(255,255,255,0.14); padding:100px var(--px); }
+#team .tm-head{ max-width:640px; }
+#team h2{ font-family:var(--disp); font-size:clamp(40px,4.8vw,70px); font-weight:400; color:#fff; line-height:1.02; margin-top:14px; }
+#team h2 b{ font-weight:700; }
+#team .tm-lead{ font-family:var(--flex); font-size:18px; line-height:1.65; color:rgba(255,255,255,0.86); margin-top:20px; }
+.tm-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px; margin-top:56px; }
+.tm-ph{ aspect-ratio:4/5; border-radius:8px; overflow:hidden; background:#1a1a1a; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:12px; color:rgba(255,255,255,0.45); text-align:center; padding:20px; }
+.tm-ph img{ width:100%; height:100%; object-fit:cover; }
+.tm-role{ font-family:var(--mono); font-size:12px; letter-spacing:0.12em; color:var(--lime); margin-top:22px; text-transform:uppercase; }
+.tm-card h3{ font-family:var(--disp); font-size:28px; font-weight:700; color:#fff; margin-top:6px; }
+.tm-card p{ font-family:var(--flex); font-size:16px; line-height:1.65; color:rgba(255,255,255,0.78); margin-top:10px; max-width:52ch; }
+.tm-strip{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:40px; }
+.tm-strip .tm-ph{ aspect-ratio:3/2; }
+@media(max-width:900px){ .tm-grid{ grid-template-columns:1fr; gap:48px; } .tm-strip{ grid-template-columns:1fr 1fr; } }
+@media(max-width:640px){ #team{ padding:56px var(--px); } }
 </style>
 <link rel="icon" type="image/png" href="img/badge-eden.png">
 <script src="tracking.js"></script>
@@ -122,6 +139,36 @@
   </div>
 </section>
 
+<!-- WHO WE ARE (borrador) -->
+<!-- Para publicarlo: subir las fotos a img/team/ (tomas.jpg, agustin.jpg, crew-1.jpg, crew-2.jpg, crew-3.jpg),
+     reemplazar los textos entre [corchetes] y borrar el atributo data-draft de la seccion. -->
+<section id="team" data-draft hidden>
+  <div class="tm-head">
+    <div class="pu-kick">WHO WE ARE</div>
+    <h2>Two friends, <b>one obsession.</b></h2>
+    <p class="tm-lead">[2-3 lines: how the two of you met, the trip that started it all, and why you decided to build EDEN together.]</p>
+  </div>
+  <div class="tm-grid">
+    <div class="tm-card">
+      <div class="tm-ph">[Photo - Tomás, vertical 4:5 - img/team/tomas.jpg]</div>
+      <div class="tm-role">Co-founder</div>
+      <h3>Tomás</h3>
+      <p>[2-3 lines about you: where you're from, what nature means to you, the place that changed you, what you do on every EDEN trip.]</p>
+    </div>
+    <div class="tm-card">
+      <div class="tm-ph">[Photo - Agustín, vertical 4:5 - img/team/agustin.jpg]</div>
+      <div class="tm-role">Co-founder</div>
+      <h3>Agustín</h3>
+      <p>[2-3 lines about you: where you're from, what nature means to you, the place that changed you, what you do on every EDEN trip.]</p>
+    </div>
+  </div>
+  <div class="tm-strip">
+    <div class="tm-ph">[Photo - the two of you on a trip - img/team/crew-1.jpg]</div>
+    <div class="tm-ph">[Photo - img/team/crew-2.jpg]</div>
+    <div class="tm-ph">[Photo - img/team/crew-3.jpg]</div>
+  </div>
+</section>
+
 <!-- NEXT ENCOUNTER -->
 <section id="next">
   <div class="nx-wrap">
@@ -160,5 +207,9 @@
 
 <script src="site.js"></script>
 <script src="gallery.js"></script>
+<script>
+/* Secciones en borrador (data-draft): se muestran solo en la vista previa, nunca en eden-trips.com */
+if(/^dev--/.test(location.hostname)||location.protocol==='file:'){ document.querySelectorAll('[data-draft]').forEach(function(el){ el.hidden=false; }); }
+</script>
 </body>
 </html>

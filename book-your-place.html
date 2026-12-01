@@ -42,6 +42,8 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
 .pay.on .radio{ border-color:var(--lime); box-shadow:inset 0 0 0 4px #0a0a0a; background:var(--lime); }
 .pay .lbl{ font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.7); }
 .pay .amt{ font-family:var(--inter); font-size:32px; font-weight:700; color:#fff; margin-top:8px; }
+.pay .amt .was{ display:block; font-family:var(--mono); font-size:13px; font-weight:400; color:rgba(255,255,255,0.45); margin-bottom:2px; }
+.pay .save{ color:var(--lime); }
 .pay .amt small{ font-family:var(--mono); font-size:12px; font-weight:400; color:rgba(255,255,255,0.6); }
 .pay .txt{ font-family:var(--mono); font-size:12px; line-height:1.6; color:rgba(255,255,255,0.6); margin-top:10px; }
 
@@ -163,8 +165,8 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
         <button type="button" class="pay" data-plan="full" aria-pressed="false">
           <span class="radio"></span>
           <div class="lbl">Pay in full</div>
-          <div class="amt"><span data-price="full">USD 2,400</span> <small>/ person</small></div>
-          <div class="txt">Everything paid upfront. No follow-up payments.</div>
+          <div class="amt"><s class="was" data-price="full">USD 2,400</s> <span data-price="payInFull">USD 2,300</span> <small>/ person</small></div>
+          <div class="txt"><span class="save" data-save>Save USD 100 per person.</span> Everything paid upfront, no follow-up payments.</div>
         </button>
       </div>
       <div class="qty-row">
@@ -293,13 +295,17 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
   [].forEach.call(document.querySelectorAll('[data-price]'),function(el){ el.textContent = money(T.prices[el.dataset.price]); });
   [].forEach.call(document.querySelectorAll('[data-balance]'),function(el){ el.textContent = T.balanceNote; });
 
+  function today(p){ return p==='full' ? (T.prices.payInFull||T.prices.full) : T.prices[p]; }
+  var off=T.prices.full-(T.prices.payInFull||T.prices.full);
+  [].forEach.call(document.querySelectorAll('[data-save]'),function(el){ el.textContent='Save '+money(off)+' per person.'; el.style.display=off>0?'':'none'; });
+  if(!(off>0)) [].forEach.call(document.querySelectorAll('.was'),function(el){ el.style.display='none'; });
   function update(){
     $('qty').textContent = n;
     $('qminus').disabled = n<=1; $('qplus').disabled = n>=T.maxTravelers;
     $('multiNote').classList.toggle('on', n>1);
     $('sumN').textContent = n;
     $('sumPlan').textContent = plan==='deposit' ? 'Deposit' : 'Paid in full';
-    $('sumToday').textContent = money(T.prices[plan]*n);
+    $('sumToday').textContent = money(today(plan)*n);
     $('sumLater').textContent = plan==='deposit' ? 'Balance of '+money((T.prices.full-T.prices.deposit)*n)+' due 60 days before departure' : 'Nothing else to pay';
     [].forEach.call(document.querySelectorAll('button.pay'),function(b){ var on=b.dataset.plan===plan; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
   }
@@ -325,7 +331,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
     e.preventDefault();
     if(!form.checkValidity()){ form.reportValidity(); status.textContent='Please complete the highlighted fields.'; return; }
     var r=ref();
-    var planLabel = plan==='deposit' ? 'Deposit USD '+T.prices.deposit.toLocaleString('en-US') : 'Full payment USD '+T.prices.full.toLocaleString('en-US');
+    var planLabel = plan==='deposit' ? 'Deposit USD '+T.prices.deposit.toLocaleString('en-US') : 'Full payment USD '+today('full').toLocaleString('en-US');
     var lead='Main contact: '+val('p1_first')+' '+val('p1_last')+' | DOB '+val('p1_dob')+' | '+val('p1_state')+', '+val('p1_country')+' | '+val('p1_email')+' | '+val('p1_phone');
     if(n>1) lead+='\n+'+(n-1)+' more traveler'+(n>2?'s':'')+': details to be collected by email';
     var data={
@@ -345,7 +351,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
       location.href=link+(link.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(r)+'&prefilled_email='+encodeURIComponent(data.lead_email);
     }
     /* Klaviyo: lead del formulario (dispara el flow "completó el form y no pagó") y alta al newsletter si la tildó */
-    var value=T.prices[plan]*n;
+    var value=today(plan)*n;
     try{
       if(window.EDEN){
         EDEN.event('Booking Form Submitted', data.lead_email, { booking_ref:r, trip:T.klaviyoName, plan:planLabel, travelers:n, value_today:value,

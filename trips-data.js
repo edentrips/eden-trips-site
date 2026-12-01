@@ -16,7 +16,7 @@ window.EDEN_TRIPS = {
     duration: '7 days · 6 nights',
     location: 'Itamambuca, São Paulo, Brazil',
     maxTravelers: 15,
-    prices: { deposit: 500, full: 2400 },          /* USD por persona */
+    prices: { deposit: 500, full: 2400, payInFull: 2300 },   /* USD por persona. full = precio del viaje (base del saldo); payInFull = lo que paga quien abona todo junto (USD 100 off) */
     balanceNote: 'Balance due 60 days before departure.',
     /* Un link de Stripe por cantidad de viajeros (la cantidad ya no se cambia en Stripe).
        Codigo = https://buy.stripe.com/<codigo> */
@@ -38,22 +38,22 @@ window.EDEN_TRIPS = {
         14: '4gM6oHfeX35qa9UbgFa3u0k',
         15: '14A9ATd6PeO8gyi3Oda3u0l'
       },
-      full: {
-        1: '3cIbJ11o721mci284ta3u05',
-        2: '6oUdR97Mv21mdm6gAZa3u0m',
-        3: '14A9ATfeX9tOdm6doNa3u0n',
-        4: '4gM14ngj1bBWbdY5Wla3u0o',
-        5: 'cNibJ11o7axS1Do5Wla3u0p',
-        6: 'fZu3cvc2LbBWbdY3Oda3u0q',
-        7: '14A4gz4Aj21m95Q5Wla3u0r',
-        8: '6oU28rc2LbBW3LwacBa3u0s',
-        9: '6oUaEX0k3gWgeqackJa3u0t',
-        10: '00wdR97Mv21m81MesRa3u0u',
-        11: '14AeVd8Qz9tOa9UfwVa3u0v',
-        12: 'aFaaEX9UDgWgci284ta3u0w',
-        13: '28E8wP5En5dyeqa0C1a3u0x',
-        14: '28EaEX6Ir7lG6XI4Sha3u0y',
-        15: 'dRmbJ1eaT0Xia9UesRa3u0z'
+      full: {   /* pago completo con USD 100 off (precio Stripe price_1UhgXxEKGN13DeGrQKmnNpsS) */
+        1: '3cIfZhfeX5dy1Do70pa3u0A',
+        2: '14A9AT8Qz21m6XIacBa3u0B',
+        3: 'dRm9AT5EnfSc0zkdoNa3u0C',
+        4: '9B64gz2sb49ugyidoNa3u0D',
+        5: 'dRm7sL6Ir8pKci23Oda3u0E',
+        6: '00w3cvd6PaxSeqa84ta3u0F',
+        7: '14A28rfeX7lG0zkdoNa3u0G',
+        8: 'cNi9AT1o7cG081MgAZa3u0H',
+        9: '7sY14n0k3bBW3LwbgFa3u0I',
+        10: 'cNi14n1o7gWgeqabgFa3u0J',
+        11: '14A7sLaYHeO86XI0C1a3u0K',
+        12: '9B65kDfeX35qa9U98xa3u0L',
+        13: 'aFa5kDd6PfSc4PA3Oda3u0M',
+        14: '9B6dR9feXfScgyi2K9a3u0N',
+        15: '28EeVd5EnfSc0zkckJa3u0O'
       }
       /* saldo (se manda por mail, no va en la web): https://buy.stripe.com/eVq7sL1o7dK4fue5Wla3u06 */
     },
