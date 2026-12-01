@@ -160,7 +160,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
           <span class="radio"></span>
           <div class="lbl">Reserve with a deposit</div>
           <div class="amt"><span data-price="deposit">USD 500</span> <small>/ person today</small></div>
-          <div class="txt">Pay the rest later. <span data-balance></span></div>
+          <div class="txt" data-deptxt>Trip total USD 2,400 per person. Pay USD 500 today and the remaining USD 1,900 later, due 60 days before departure.</div>
         </button>
         <button type="button" class="pay" data-plan="full" aria-pressed="false">
           <span class="radio"></span>
@@ -294,6 +294,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
   $('sumChecks').innerHTML = T.highlights.map(function(h){ return '<li>'+h+'</li>'; }).join('');
   [].forEach.call(document.querySelectorAll('[data-price]'),function(el){ el.textContent = money(T.prices[el.dataset.price]); });
   [].forEach.call(document.querySelectorAll('[data-balance]'),function(el){ el.textContent = T.balanceNote; });
+  [].forEach.call(document.querySelectorAll('[data-deptxt]'),function(el){ el.textContent = 'Trip total '+money(T.prices.full)+' per person. Pay '+money(T.prices.deposit)+' today and the remaining '+money(T.prices.full-T.prices.deposit)+' later, due 60 days before departure.'; });
 
   function today(p){ return p==='full' ? (T.prices.payInFull||T.prices.full) : T.prices[p]; }
   var off=T.prices.full-(T.prices.payInFull||T.prices.full);
