@@ -1,5 +1,13 @@
 /* EDEN — gallery lightbox + click-to-play videos. */
 (function(){
+  document.querySelectorAll('.vsl[data-src]').forEach(function(b){
+    b.addEventListener('click', function(){
+      if (b.querySelector('video')) return;
+      var v = document.createElement('video');
+      v.src = b.dataset.src; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+      b.appendChild(v); v.play && v.play().catch(function(){});
+    });
+  });
   document.querySelectorAll('.vsl[data-video]').forEach(function(b){
     b.addEventListener('click', function(){
       if (b.querySelector('iframe') || !b.dataset.video) return;
