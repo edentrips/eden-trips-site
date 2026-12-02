@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Itamambuca, Brazil | April 2027 | Early access | EDEN</title>
+<meta name="description" content="Early access to the EDEN Surf Trip in Itamambuca, Brazil. April 2027. Seven days, everything handled.">
+<!-- Pagina para la lista de leads: no se indexa -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EDEN Trips">
+<meta property="og:title" content="You're first: Itamambuca, Brazil, April 2027">
+<meta property="og:description" content="Seven days of surf, jungle and a boat day. Everything handled. Early access for the EDEN list.">
+<meta property="og:image" content="https://eden-trips.com/img/trip-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;700;800&amp;family=Roboto+Mono:wght@400;500&amp;family=Roboto+Flex:opsz,wght@8..144,400;8..144,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="icon" type="image/png" href="img/badge-eden.png">
+<script src="tracking.js"></script>
+
+<!--
+  =====================================================================
+  CONFIGURACION (lo unico que hay que tocar para publicar)
+  ---------------------------------------------------------------------
+  film:        video del short film. ID de YouTube o ruta a un .mp4 (ej. 'video/film.mp4')
+  testimonials: hasta 2 videos. Si queda vacio, se muestran las reseñas escritas.
+  deadline:    texto de la fecha limite del cupon (ej. 'December 15'). Vacio = no se muestra fecha.
+  =====================================================================
+-->
+<script>
+window.EA = {
+  film: 'jbtCNvaNhnM',          /* provisorio: video actual del sitio. Reemplazar por el short film */
+  testimonials: ['', ''],       /* IDs de YouTube o rutas .mp4 de los 2 testimonios */
+  deadline: ''                  /* ej. 'December 15' */
+};
+</script>
+
+<style>
+:root{ --ea-bg:#0a0a0a; }
+html{ scroll-padding-top:20px; }
+.ea-top{ position:absolute; top:0; left:0; right:0; z-index:60; display:flex; align-items:center; justify-content:space-between; padding:20px var(--px); }
+.ea-top .logo img{ width:150px; height:40px; }
+@media(min-width:641px){ .ea-top .logo img{ width:190px; height:50px; } }
+
+/* HERO */
+.ea-hero{ position:relative; min-height:100svh; display:flex; align-items:flex-end; overflow:hidden; }
+.ea-hero .bg{ position:absolute; inset:0; background:url('img/trip-hero.jpg') center 34%/cover no-repeat; }
+.ea-hero .veil{ position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.05) 38%, rgba(0,0,0,0.78) 100%); }
+@media(max-width:640px){ .ea-hero .veil{ background:linear-gradient(to bottom, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.88) 100%); } }
+.ea-hero .in{ position:relative; z-index:5; width:100%; padding:140px var(--px) 56px; }
+.ea-eyebrow{ font-family:var(--mono); font-size:13px; letter-spacing:.04em; text-transform:uppercase; color:var(--lime); }
+.ea-hero h1{ font-weight:400; font-size:clamp(40px,6vw,92px); line-height:.98; margin-top:16px; max-width:14ch; }
+.ea-hero h1 b{ font-weight:800; display:block; }
+.ea-sub{ font-family:var(--flex); font-size:clamp(16px,1.5vw,20px); line-height:1.55; color:rgba(255,255,255,0.9); max-width:46ch; margin-top:22px; }
+.ea-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:26px; }
+.ea-chips span{ font-family:var(--mono); font-size:13px; padding:7px 12px; border-radius:4px; background:rgba(255,255,255,0.17); backdrop-filter:blur(8px); }
+.ea-ctas{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:30px; }
+.ea-ctas .btn{ font-size:17px; padding:11px 24px; }
+@media(max-width:640px){ .ea-ctas .btn{ flex:1 1 100%; } }
+
+/* SECCIONES */
+.ea-sec{ padding:88px var(--px); }
+@media(max-width:640px){ .ea-sec{ padding:64px var(--px); } }
+.ea-sec .lbl{ font-family:var(--mono); font-size:14px; color:var(--lime); }
+.ea-sec h2{ font-size:clamp(32px,4.2vw,58px); margin-top:12px; }
+.ea-sec h2 b{ font-weight:700; }
+.ea-sec .lead{ font-family:var(--flex); font-size:16px; line-height:1.65; color:rgba(255,255,255,0.86); max-width:48ch; margin-top:16px; }
+
+/* FILM */
+.ea-film{ background:var(--brown); }
+.ea-film .vsl{ margin-top:34px; border-radius:6px; }
+.ea-film video, .ea-tv video{ position:absolute; inset:0; width:100%; height:100%; z-index:5; background:#000; object-fit:cover; }
+
+/* OFERTA */
+.ea-offer-grid{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:56px; align-items:start; margin-top:34px; }
+@media(max-width:900px){ .ea-offer-grid{ grid-template-columns:1fr; gap:36px; } }
+.ea-inc{ list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:0 28px; }
+.ea-inc li{ font-family:var(--flex); font-size:16px; padding:15px 0 15px 26px; border-bottom:var(--line); position:relative; }
+.ea-inc li::before{ content:''; position:absolute; left:0; top:50%; width:10px; height:10px; margin-top:-5px; border-radius:50%; background:var(--lime); }
+@media(max-width:480px){ .ea-inc{ grid-template-columns:1fr; } }
+.ea-points{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:26px; }
+.ea-points div{ font-family:var(--mono); font-size:13px; line-height:1.45; color:rgba(255,255,255,0.8); border:var(--line); border-radius:6px; padding:12px 14px; }
+.ea-points b{ display:block; color:#fff; font-weight:500; margin-bottom:3px; }
+@media(max-width:480px){ .ea-points{ grid-template-columns:1fr; } }
+.ea-card{ border:1px solid rgba(201,226,57,0.5); background:rgba(16,16,16,0.68); border-radius:10px; padding:30px 28px; }
+.ea-card .tag{ display:inline-block; font-family:var(--mono); font-size:12px; letter-spacing:.04em; text-transform:uppercase; background:var(--lime); color:#000; padding:5px 10px; border-radius:4px; }
+.ea-price{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-top:20px; }
+.ea-price .old{ font-family:var(--disp); font-size:26px; color:var(--grey); text-decoration:line-through; }
+.ea-price .now{ font-family:var(--disp); font-weight:800; font-size:clamp(52px,6vw,76px); line-height:1; letter-spacing:-0.02em; }
+.ea-price .per{ font-family:var(--mono); font-size:13px; color:var(--grey); width:100%; }
+.ea-code{ font-family:var(--mono); font-size:15px; margin-top:18px; line-height:1.5; }
+.ea-code b{ background:rgba(255,255,255,0.12); padding:3px 8px; border-radius:4px; font-weight:500; color:var(--lime); letter-spacing:.04em; }
+.ea-lines{ margin-top:18px; border-top:var(--line); }
+.ea-lines div{ display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-bottom:var(--line); font-family:var(--mono); font-size:13.5px; color:rgba(255,255,255,0.85); }
+.ea-lines div span:last-child{ color:#fff; text-align:right; }
+.ea-card .btn{ width:100%; margin-top:24px; font-size:18px; padding:13px 20px; }
+.ea-fine{ font-family:var(--mono); font-size:12px; color:var(--grey); line-height:1.5; margin-top:14px; text-align:center; }
+
+/* TESTIMONIOS */
+.ea-rev{ border-top:var(--line); }
+.ea-score{ font-family:var(--mono); font-size:14px; color:rgba(255,255,255,0.86); margin-top:16px; }
+.ea-score .stars{ color:var(--lime); letter-spacing:2px; margin-right:8px; }
+.ea-tgrid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:34px; }
+@media(max-width:760px){ .ea-tgrid{ grid-template-columns:1fr; } }
+.ea-tv .vsl{ border-radius:6px; aspect-ratio:4/5; }
+.ea-tv .cap{ font-family:var(--mono); font-size:13px; color:var(--grey); margin-top:10px; }
+.ea-quotes{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:20px; margin-top:34px; }
+.ea-quotes figure{ border:var(--line); border-radius:6px; padding:26px 24px; background:rgba(16,16,16,0.68); }
+.ea-quotes .stars{ color:var(--lime); letter-spacing:3px; }
+.ea-quotes blockquote{ font-family:var(--flex); font-size:17px; line-height:1.55; margin-top:14px; }
+.ea-quotes figcaption{ font-family:var(--mono); font-size:13px; margin-top:16px; }
+.ea-quotes figcaption span{ color:var(--grey); }
+
+/* CIERRE */
+.ea-final{ text-align:left; border-top:var(--line); }
+.ea-final h2{ max-width:16ch; }
+.ea-final .ea-ctas{ margin-top:30px; }
+
+.ea-legal{ display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; padding:22px var(--px) 90px; border-top:var(--line); font-family:var(--mono); font-size:13px; color:var(--grey); }
+.ea-legal a:hover{ color:var(--lime); }
+
+/* BARRA FIJA */
+.ea-bar{ position:fixed; left:0; right:0; bottom:0; z-index:80; background:rgba(10,10,10,0.94); backdrop-filter:blur(10px); border-top:1px solid rgba(255,255,255,0.15); transform:translateY(110%); transition:transform .3s ease; }
+.ea-bar.on{ transform:none; }
+.ea-bar .in{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px var(--px); }
+.ea-bar .txt{ font-family:var(--mono); font-size:13px; line-height:1.35; }
+.ea-bar .txt b{ display:block; font-weight:500; }
+.ea-bar .txt span{ color:var(--grey); }
+@media(max-width:480px){ .ea-bar .txt span{ display:none; } }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="ea-hero" id="hero">
+  <div class="bg"></div><div class="veil"></div>
+  <div class="ea-top">
+    <a class="logo" href="index.html" aria-label="Eden Trips"><img src="img/logo-eden.png" alt="EDEN"></a>
+  </div>
+  <div class="in">
+    <div class="ea-eyebrow">Early access · For the EDEN list</div>
+    <h1>Itamambuca, Brazil. <b>Everything handled.</b></h1>
+    <p class="ea-sub">Seven days of surf, jungle and open sea, in a villa steps from the beach. You don't plan anything. You just arrive.</p>
+    <div class="ea-chips"><span>April 2027</span><span>7 days · 6 nights</span><span>All levels</span><span>All meals included</span></div>
+    <div class="ea-ctas">
+      <a href="book-your-place.html?trip=itamambuca-2027&amp;utm_source=email&amp;utm_campaign=early-access" class="btn btn-lime" data-ea="cta-hero">Secure your spot</a>
+      <a href="#film" class="btn btn-outline">Watch the trip</a>
+    </div>
+  </div>
+</section>
+
+<!-- FILM -->
+<section class="ea-sec ea-film" id="film">
+  <div class="lbl">WATCH · THE TRIP</div>
+  <h2>See the week <b>before you go.</b></h2>
+  <div id="eaFilm"></div>
+</section>
+
+<!-- OFERTA -->
+<section class="ea-sec" id="offer">
+  <div class="lbl">WHAT YOU GET</div>
+  <h2>One price. <b>Nothing left to figure out.</b></h2>
+  <div class="ea-offer-grid">
+    <div>
+      <ul class="ea-inc">
+        <li>Round-trip airport transfer</li>
+        <li>Villa steps from the beach</li>
+        <li>All meals, cooked local</li>
+        <li>5 surf lessons, boards included</li>
+        <li>Boat trip along the coast</li>
+        <li>Rainforest hike + waterfall</li>
+        <li>2 yoga classes</li>
+        <li>Surf photo package</li>
+      </ul>
+      <div class="ea-points">
+        <div><b>All levels</b>First wave or fiftieth.</div>
+        <div><b>Solo friendly</b>Most people come alone.</div>
+        <div><b>Dates don't work?</b>Full deposit refund.</div>
+        <div><b>Flights not included</b>We handle the transfer from GRU.</div>
+      </div>
+    </div>
+    <div class="ea-card">
+      <span class="tag">Early Bird · $500 off</span>
+      <div class="ea-price"><span class="old">$2,400</span><span class="now">$1,900</span><span class="per">per person · all inclusive</span></div>
+      <div class="ea-code">Use code <b>EARLY500</b> at checkout<span id="eaDeadline"></span></div>
+      <div class="ea-lines">
+        <div><span>Today</span><span>$500 deposit holds your spot</span></div>
+        <div><span>60 days before</span><span>Balance, charged automatically</span></div>
+        <div><span>Coming with someone?</span><span>$100 off each</span></div>
+      </div>
+      <a href="book-your-place.html?trip=itamambuca-2027&amp;utm_source=email&amp;utm_campaign=early-access" class="btn btn-lime" data-ea="cta-offer">Secure your spot</a>
+      <p class="ea-fine">Spots are limited. April 2027, exact dates to be confirmed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="ea-sec ea-rev" id="reviews">
+  <div class="lbl">FROM THE OCTOBER 2026 CREW</div>
+  <h2>Don't take <b>our word for it.</b></h2>
+  <div class="ea-score"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span>5.0 average rating from our travelers</div>
+  <div id="eaTestimonials"></div>
+</section>
+
+<!-- CIERRE -->
+<section class="ea-sec ea-final" id="final">
+  <div class="lbl">YOUR SPOT</div>
+  <h2>Sit back <b>and enjoy.</b></h2>
+  <p class="lead">Reserve with $500 today. We take care of the rest.</p>
+  <div class="ea-ctas">
+    <a href="book-your-place.html?trip=itamambuca-2027&amp;utm_source=email&amp;utm_campaign=early-access" class="btn btn-lime" data-ea="cta-final">Secure your spot</a>
+    <a href="https://calendly.com/eden-trips-info/30min" target="_blank" rel="noopener" class="btn btn-outline">Talk to us first</a>
+  </div>
+</section>
+
+<div class="ea-legal">
+  <span>© 2026 Eden Trips LLC. All rights reserved.</span>
+  <span><a href="privacy-policy.html">Privacy Policy</a> &nbsp; <a href="terms-conditions.html">Terms &amp; Conditions</a></span>
+</div>
+
+<!-- BARRA FIJA -->
+<div class="ea-bar" id="eaBar" aria-hidden="true">
+  <div class="in">
+    <div class="txt"><b>Itamambuca, April 2027</b><span>$1,900 with EARLY500 · $500 today</span></div>
+    <a href="book-your-place.html?trip=itamambuca-2027&amp;utm_source=email&amp;utm_campaign=early-access" class="btn btn-lime btn-sm" tabindex="-1" data-ea="cta-bar">Secure your spot</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var C = window.EA || {};
+  function isFile(v){ return /\.(mp4|webm|mov)(\?|$)/i.test(v); }
+  function esc(s){ return String(s).replace(/"/g,'&quot;'); }
+
+  /* arma un reproductor: YouTube (click para cargar) o archivo de video */
+  function player(src, opts){
+    opts = opts || {};
+    var cls = opts.cls || '';
+    if (isFile(src)) {
+      return '<button class="vsl ' + cls + '" data-file="' + esc(src) + '" aria-label="Play video"><span class="poster" style="background-image:url(\'' + esc(opts.poster || 'img/car-04.jpg') + '\')"></span><span class="play"><svg viewBox="0 0 24 24" fill="#000"><path d="M6 4l14 8-14 8z"/></svg></span><span class="dur">' + (opts.label || '') + '</span></button>';
+    }
+    var poster = opts.poster || ('https://i.ytimg.com/vi/' + src + '/maxresdefault.jpg');
+    return '<button class="vsl ' + cls + '" data-video="https://www.youtube.com/embed/' + esc(src) + '?autoplay=1&amp;rel=0&amp;modestbranding=1" aria-label="Play video"><span class="poster" style="background-image:url(\'' + esc(poster) + '\'),url(\'img/car-04.jpg\')"></span><span class="play"><svg viewBox="0 0 24 24" fill="#000"><path d="M6 4l14 8-14 8z"/></svg></span><span class="dur">' + (opts.label || '') + '</span></button>';
+  }
+
+  /* film */
+  var film = document.getElementById('eaFilm');
+  if (C.film) film.innerHTML = player(C.film, { label: '▶ Itamambuca, Brazil' });
+  else film.parentNode.style.display = 'none';
+
+  /* testimonios: videos si hay, si no reseñas escritas */
+  var tvs = (C.testimonials || []).filter(Boolean);
+  var box = document.getElementById('eaTestimonials');
+  if (tvs.length) {
+    box.className = 'ea-tgrid';
+    box.innerHTML = tvs.slice(0,2).map(function(v,i){ return '<div class="ea-tv">' + player(v, { label: '▶ Traveler story' }) + '</div>'; }).join('');
+  } else {
+    box.className = 'ea-quotes';
+    box.innerHTML =
+      '<figure><div class="stars">★★★★★</div><blockquote>"The coolest experience I\'ve had in a long time, perfect :) Absolutely, I have 0 regrets."</blockquote><figcaption>Aaron <span>· Utah</span></figcaption></figure>' +
+      '<figure><div class="stars">★★★★★</div><blockquote>"Eden surf trip was a beautiful transformative week full of authentic love and laughs. Beyond worth every dollar."</blockquote><figcaption>Stephanie <span>· California</span></figcaption></figure>';
+  }
+
+  /* click para reproducir archivos mp4 (YouTube lo resuelve gallery.js) */
+  document.querySelectorAll('.vsl[data-file]').forEach(function(b){
+    b.addEventListener('click', function(){
+      if (b.querySelector('video')) return;
+      var v = document.createElement('video');
+      v.src = b.dataset.file; v.controls = true; v.autoplay = true; v.playsInline = true;
+      b.appendChild(v);
+    });
+  });
+
+  /* fecha limite del cupon */
+  if (C.deadline) document.getElementById('eaDeadline').textContent = ' · valid until ' + C.deadline;
+
+  /* barra fija: aparece al pasar el hero, se esconde en la oferta y el cierre */
+  var bar = document.getElementById('eaBar'), hero = document.getElementById('hero');
+  if (bar && hero && 'IntersectionObserver' in window) {
+    var heroOut = false, hide = {};
+    function set(){ var h = Object.keys(hide).some(function(k){ return hide[k]; }); var on = heroOut && !h; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', !on); bar.querySelector('a').tabIndex = on ? 0 : -1; }
+    new IntersectionObserver(function(e){ heroOut = !e[0].isIntersecting; set(); }).observe(hero);
+    ['offer','final'].forEach(function(id){ var el = document.getElementById(id); if (el) new IntersectionObserver(function(e){ hide[id] = e[0].isIntersecting; set(); }).observe(el); });
+  }
+})();
+</script>
+<script src="gallery.js"></script>
+</body>
+</html>
