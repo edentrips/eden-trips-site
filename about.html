@@ -29,11 +29,12 @@
 /* ---- SECCIÓN NEGRA ---- */
 #pursuit{ background:var(--black); padding:110px var(--px) 110px; }
 .pu-wrap{ max-width:none; margin:0; }
-.pu-intro{ display:grid; grid-template-columns:auto minmax(0,560px); justify-content:space-between; gap:64px; align-items:center; padding-bottom:56px; border-bottom:1px solid rgba(255,255,255,0.14); }
+.pu-intro{ display:block; padding-bottom:64px; border-bottom:1px solid rgba(255,255,255,0.14); }
+.pu-body{ max-width:1000px; margin-top:40px; }
 .pu-kick{ font-family:var(--mono); font-size:13px; letter-spacing:0.12em; color:var(--lime); }
 #pursuit h2{ font-family:var(--disp); font-size:clamp(40px,4.8vw,70px); font-weight:400; color:#fff; line-height:1.02; margin-top:14px; }
-.pu-p{ font-family:var(--flex); font-size:18px; line-height:1.65; color:rgba(255,255,255,0.86); }
-.pu-p + .pu-p{ margin-top:16px; }
+.pu-p{ font-family:var(--flex); font-size:clamp(19px,1.75vw,25px); line-height:1.55; color:rgba(255,255,255,0.86); }
+.pu-p + .pu-p{ margin-top:22px; }
 .pu-p b{ color:#fff; font-weight:700; }
 .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:56px; }
 .card .ph{ width:100%; aspect-ratio:4/3; overflow:hidden; }
@@ -43,7 +44,7 @@
 .card h3{ font-family:var(--disp); font-size:24px; font-weight:700; color:#fff; margin-top:8px; }
 .card p{ font-family:var(--flex); font-size:15px; line-height:1.6; color:rgba(255,255,255,0.72); margin-top:10px; max-width:34ch; }
 #pursuit .btn{ margin:56px auto 0; display:flex; width:max-content; }
-@media(max-width:900px){ .pu-intro{ grid-template-columns:1fr; gap:24px; } #pursuit{ padding:80px var(--px); } }
+@media(max-width:900px){ .pu-intro{ padding-bottom:48px; } .pu-body{ margin-top:28px; } #pursuit{ padding:80px var(--px); } }
 
 /* ---- SECCIÓN MARRÓN + collage ---- */
 #next{ background:var(--brown); padding:96px var(--px); position:relative; overflow:hidden; }
@@ -51,8 +52,8 @@
 .nx-text{ display:flex; flex-direction:column; align-items:flex-start; }
 .nx-kick{ font-family:var(--mono); font-size:15px; color:var(--lime); }
 .nx-wrap h2{ font-family:var(--disp); font-size:clamp(44px,5vw,76px); font-weight:400; color:#fff; line-height:1.02; margin-top:14px; }
-.nx-p{ font-family:var(--flex); font-size:16px; line-height:1.7; color:rgba(255,255,255,0.92); max-width:460px; margin-top:24px; }
-.nx-text .btn{ margin-top:30px; }
+.nx-p{ font-family:var(--flex); font-size:clamp(18px,1.65vw,24px); line-height:1.6; color:rgba(255,255,255,0.92); max-width:600px; margin-top:28px; }
+.nx-text .btn{ margin-top:36px; }
 .nx-collage{ position:relative; aspect-ratio:1.18/1; }
 .nx-ph{ position:absolute; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,0.28); }
 .nx-ph img{ width:100%; height:100%; object-fit:cover; display:block; }
@@ -118,7 +119,7 @@
         <div class="pu-kick rv in">OUR STORY</div>
         <h2 class="rv in">Born from<br>a pursuit.</h2>
       </div>
-      <div class="rv d1 in">
+      <div class="pu-body rv d1 in">
         <p class="pu-p">EDEN didn't start as a business. It started as a feeling - the one you get when you're moving through something vast and wild, and everything that felt urgent simply isn't.</p>
         <p class="pu-p">We built EDEN to give other people that feeling. <b>Deliberately. Repeatedly. Together.</b></p>
       </div>
@@ -129,7 +130,7 @@
         <div class="ph"><img src="img/about-card-1.png" alt="Yoga by the ocean under palm trees"></div>
         <div class="n">01</div>
         <h3>We Create Encounters</h3>
-        <p>Not just trips. Not itineraries. Moments where nature reminds you what actually matters.</p>
+        <p>Not just trips. Not itineraries. Moments where nature reminds you what actually matters. The kind you carry home with you, long after the trip is over.</p>
       </div>
       <div class="card rv d1 in">
         <div class="ph"><img src="img/about-card-2.png" alt="Sunset over the ocean and coastal hills"></div>
@@ -145,7 +146,7 @@
       </div>
     </div>
 
-    <a href="trips.html" class="btn btn-lime btn-sm rv d2 in">All Our Trips</a>
+    <a href="trips.html" class="btn btn-lime btn-sm rv d2 in">Check All Our Trips</a>
   </div>
 </section>
 
