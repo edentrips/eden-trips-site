@@ -73,21 +73,23 @@
 }
 
 /* ---- WHO WE ARE (founders) - borrador: solo se ve en la vista previa (dev--) hasta cargar fotos y textos ---- */
-#team{ background:#0d0d0d; border-top:1px solid rgba(255,255,255,0.14); padding:100px var(--px); }
-#team .tm-head{ max-width:640px; }
+#team{ background:#0d0d0d; border-top:1px solid rgba(255,255,255,0.14); padding:84px var(--px); }
+#team .tm-head{ max-width:1000px; }
 #team h2{ font-family:var(--disp); font-size:clamp(40px,4.8vw,70px); font-weight:400; color:#fff; line-height:1.02; margin-top:14px; }
 #team h2 b{ font-weight:700; }
-#team .tm-lead{ font-family:var(--flex); font-size:18px; line-height:1.65; color:rgba(255,255,255,0.86); margin-top:20px; }
-.tm-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px; margin-top:56px; max-width:900px; }
+#team .tm-lead{ font-family:var(--flex); font-size:clamp(17px,1.5vw,21px); line-height:1.6; color:rgba(255,255,255,0.86); margin-top:18px; }
+/* fundadores: tarjeta horizontal (foto + texto), dos por fila a todo el ancho */
+.tm-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; margin-top:44px; }
+.tm-card{ display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); gap:28px; align-items:center; }
 .tm-ph{ aspect-ratio:4/5; border-radius:8px; overflow:hidden; background:#1a1a1a; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:12px; color:rgba(255,255,255,0.45); text-align:center; padding:20px; }
 .tm-ph img{ width:100%; height:100%; object-fit:cover; }
-.tm-role{ font-family:var(--mono); font-size:12px; letter-spacing:0.12em; color:var(--lime); margin-top:22px; text-transform:uppercase; }
-.tm-card h3{ font-family:var(--disp); font-size:28px; font-weight:700; color:#fff; margin-top:6px; }
-.tm-card p{ font-family:var(--flex); font-size:16px; line-height:1.65; color:rgba(255,255,255,0.78); margin-top:10px; max-width:52ch; }
-.tm-strip{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:40px; max-width:900px; }
+.tm-role{ font-family:var(--mono); font-size:12px; letter-spacing:0.12em; color:var(--lime); text-transform:uppercase; }
+.tm-card h3{ font-family:var(--disp); font-size:clamp(26px,2.4vw,34px); font-weight:700; color:#fff; margin-top:8px; }
+.tm-card p{ font-family:var(--flex); font-size:16px; line-height:1.65; color:rgba(255,255,255,0.78); margin-top:12px; }
+.tm-strip{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:32px; }
 .tm-strip .tm-ph{ aspect-ratio:3/2; }
-@media(max-width:900px){ .tm-grid{ grid-template-columns:1fr; gap:48px; } .tm-strip{ grid-template-columns:1fr 1fr; } }
-@media(max-width:640px){ #team{ padding:56px var(--px); } }
+@media(max-width:900px){ .tm-grid{ grid-template-columns:1fr; gap:36px; } }
+@media(max-width:640px){ #team{ padding:56px var(--px); } .tm-card{ grid-template-columns:1fr; gap:18px; } .tm-strip{ grid-template-columns:1fr 1fr; } .tm-strip .tm-ph:first-child{ grid-column:span 2; aspect-ratio:16/9; } }
 </style>
 <link rel="icon" type="image/png" href="img/badge-eden.png">
 <script src="tracking.js"></script>
@@ -162,15 +164,19 @@
   <div class="tm-grid">
     <div class="tm-card">
       <div class="tm-ph">[Photo - Tomás, vertical 4:5 - img/team/tomas.jpg]</div>
-      <div class="tm-role">Co-founder</div>
-      <h3>Tomás</h3>
-      <p>[2-3 lines about you: where you're from, what nature means to you, the place that changed you, what you do on every EDEN trip.]</p>
+      <div class="tm-txt">
+        <div class="tm-role">Co-founder</div>
+        <h3>Tomás</h3>
+        <p>[2-3 lines about you: where you're from, what nature means to you, the place that changed you, what you do on every EDEN trip.]</p>
+      </div>
     </div>
     <div class="tm-card">
       <div class="tm-ph">[Photo - Agustín, vertical 4:5 - img/team/agustin.jpg]</div>
-      <div class="tm-role">Co-founder</div>
-      <h3>Agustín</h3>
-      <p>[2-3 lines about you: where you're from, what nature means to you, the place that changed you, what you do on every EDEN trip.]</p>
+      <div class="tm-txt">
+        <div class="tm-role">Co-founder</div>
+        <h3>Agustín</h3>
+        <p>[2-3 lines about you: where you're from, what nature means to you, the place that changed you, what you do on every EDEN trip.]</p>
+      </div>
     </div>
   </div>
   <div class="tm-strip">
