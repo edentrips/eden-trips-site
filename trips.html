@@ -102,6 +102,8 @@
 
 /* ---- HOW IT WORKS ---- */
 #how{ padding:100px var(--px); }
+.step-link{ color:#fff; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; transition:color .2s; }
+.step-link:hover{ color:var(--lime); }
 .how-wrap{ max-width:none; margin:0; }
 .how-wrap h2{ font-size:clamp(34px,4vw,56px); }
 .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:44px; border-top:var(--line); }
@@ -302,7 +304,7 @@
     <h2 class="rv in">Three steps to the other side.</h2>
     <div class="steps">
       <div class="step rv in"><div class="n">01</div><h3>Pick your encounter</h3><p>Ocean or mountain, solo or with your crew. Every trip runs the same way: small group, all inclusive.</p></div>
-      <div class="step rv d1 in"><div class="n">02</div><h3>Lock your dates</h3><p>Check available dates and reserve with a deposit. Questions first? Book a 30-min call with a founder.</p></div>
+      <div class="step rv d1 in"><div class="n">02</div><h3>Lock your dates</h3><p>Check available dates and reserve with a deposit. Questions first? <a class="step-link" href="https://calendly.com/eden-trips-info/30min" target="_blank" rel="noopener">Book a 30-min call with a founder</a>.</p></div>
       <div class="step rv d2 in"><div class="n">03</div><h3>Show up open</h3><p>Transfers, stay, meals, guides and activities - handled. You just arrive.</p></div>
     </div>
   </div>
