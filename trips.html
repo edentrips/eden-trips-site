@@ -45,8 +45,6 @@
 .trip:hover .t-media .main{ transform:scale(1.04); }
 .t-media .tags{ position:absolute; top:18px; left:18px; z-index:3; display:flex; gap:8px; flex-wrap:wrap; }
 .t-media .num{ position:absolute; top:18px; right:20px; z-index:3; font-family:var(--mono); font-size:13px; color:rgba(255,255,255,0.7); }
-.t-media .thumbs{ position:absolute; left:18px; bottom:18px; z-index:3; display:flex; gap:8px; }
-.t-media .thumbs i{ width:78px; height:58px; background-size:cover; background-position:center; border:2px solid rgba(255,255,255,0.85); }
 .t-media .ph-name{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--disp); font-weight:800; font-size:clamp(46px,6vw,92px); color:rgba(255,255,255,0.08); letter-spacing:-0.02em; }
 .t-media .ph-lbl{ position:absolute; left:18px; bottom:18px; z-index:3; }
 .t-body{ padding:clamp(30px,3.6vw,52px); display:flex; flex-direction:column; }
@@ -147,7 +145,6 @@
   .h-in,#trips,#vsl,#how,#why,#final{ padding-left:var(--px); padding-right:var(--px); }
   .t-facts{ grid-template-columns:1fr 1fr; }
   .t-facts > div:nth-child(3){ grid-column:span 2; border-left:none; border-top:var(--line); }
-  .t-media .thumbs i{ width:56px; height:42px; }
   .why-grid{ grid-template-columns:1fr; }
 }
 /* ---- HORIZONTAL COMPACT LIST ---- */
@@ -156,8 +153,6 @@
 #trips .trip,#trips .trip:nth-child(even),.soon-row .trip,.soon-row .trip:nth-child(even){ display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); min-height:0; }
 #trips .trip.hide{ display:none; }
 #trips .t-media,#trips .trip:nth-child(even) .t-media,.soon-row .trip .t-media{ order:0; min-height:300px; }
-#trips .t-media .thumbs{ left:14px; bottom:14px; gap:6px; }
-#trips .t-media .thumbs i{ width:58px; height:42px; }
 #trips .t-media .ph-name{ font-size:64px; }
 #trips .t-media .tags{ top:14px; left:14px; }
 #trips .t-media .num{ top:14px; right:16px; font-size:12px; }
@@ -241,7 +236,6 @@
       <div class="main" style="background-image:url('img/trip-hero.jpg')"></div>
       <div class="tags"><span class="tag tag-lime"><span class="dot"></span>Booking now</span><span class="tag tag-dark">Surf trip</span><span class="tag tag-dark">Private groups available</span></div>
       <span class="num">01</span>
-      <div class="thumbs"><i style="background-image:url('img/car-01.jpg')"></i><i style="background-image:url('img/car-02.jpg')"></i><i style="background-image:url('img/car-03.jpg')"></i></div>
     </a>
     <div class="t-body">
       <div class="t-eyebrow">ITAMAMBUCA, BRAZIL · APRIL 2027</div>
