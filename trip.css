@@ -260,3 +260,18 @@
 .week-rhythm b{ font-family:var(--mono); font-size:13px; font-weight:400; letter-spacing:0.06em; text-transform:uppercase; color:var(--lime); }
 .week-rhythm span{ font-family:var(--flex); font-size:15px; color:rgba(255,255,255,0.88); }
 @media(max-width:900px){ .week-rhythm{ text-align:center; } .week-rhythm > div{ flex:1 1 45%; border-right:none; border-bottom:1px solid rgba(255,255,255,0.14); } }
+
+/* schedule compacto: 2 columnas en desktop (dia 1 a todo el ancho) */
+.t-week .days{ margin-top:28px; }
+.week-rhythm{ margin-top:24px; }
+.week-rhythm > div{ padding:12px 18px; }
+@media(min-width:901px){
+  .t-week .days{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:64px; }
+  .t-week .day{ grid-template-columns:72px 1fr; column-gap:12px; row-gap:6px; padding:18px 0; align-content:start; }
+  .t-week .day .n{ grid-row:1; grid-column:1; padding-top:5px; }
+  .t-week .day h3{ grid-row:1; grid-column:2; font-size:20px; }
+  .t-week .day p{ grid-row:2; grid-column:2; font-size:15px; line-height:1.55; }
+  .t-week .day:first-child{ grid-column:1 / -1; }
+  .t-week .day:first-child p{ max-width:900px; }
+}
+@media(max-width:900px){ .t-week .day{ padding:16px 0; gap:4px; } }
