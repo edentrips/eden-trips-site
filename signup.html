@@ -37,7 +37,8 @@ body{ background:#000; }
 .fld select option{ background:#111; }
 .row2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
 .seg{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.seg input{ position:absolute; opacity:0; pointer-events:none; }
+.seg label{ position:relative; }
+.seg input{ position:absolute; opacity:0; pointer-events:none; left:0; top:0; width:1px; height:1px; }
 .seg span{ display:block; text-align:center; font-family:var(--mono); font-size:13px; color:#fff; border:1px solid rgba(255,255,255,0.22); padding:11px 8px; cursor:pointer; transition:all .18s; }
 .seg input:checked + span{ background:var(--lime); border-color:var(--lime); color:#000; }
 .chk{ display:flex; gap:10px; align-items:flex-start; margin-top:20px; font-family:var(--flex); font-size:13px; line-height:1.5; color:rgba(255,255,255,0.65); }
