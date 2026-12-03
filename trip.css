@@ -252,3 +252,11 @@
 @media(max-width:900px){ .t-week .day{ text-align:center; } }
 .tp-cta{ margin-top:34px; }
 .t-week .week-meals{ text-align:center; margin:16px auto 0; max-width:52ch; }
+
+/* ritmo de un dia tipico */
+.week-rhythm{ display:flex; flex-wrap:wrap; gap:0; margin-top:32px; border:1px solid rgba(255,255,255,0.14); }
+.week-rhythm > div{ flex:1 1 150px; padding:16px 20px; border-right:1px solid rgba(255,255,255,0.14); display:flex; flex-direction:column; gap:4px; }
+.week-rhythm > div:last-child{ border-right:none; }
+.week-rhythm b{ font-family:var(--mono); font-size:13px; font-weight:400; letter-spacing:0.06em; text-transform:uppercase; color:var(--lime); }
+.week-rhythm span{ font-family:var(--flex); font-size:15px; color:rgba(255,255,255,0.88); }
+@media(max-width:900px){ .week-rhythm{ text-align:center; } .week-rhythm > div{ flex:1 1 45%; border-right:none; border-bottom:1px solid rgba(255,255,255,0.14); } }
