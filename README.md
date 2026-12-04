@@ -41,7 +41,7 @@ Otros archivos:
 ## Cómo funciona una reserva
 
 1. La persona completa el formulario en `book-your-place.html`. Netlify guarda el formulario y manda aviso a info@eden-trips.com. Klaviyo recibe el evento "Booking Form Submitted" con el plan elegido.
-2. Pasa a pagar en Stripe con un Payment Link (seña USD 500, total USD 2,400 o saldo USD 1,900).
+2. Pasa a pagar en Stripe con un Payment Link (seña 50% USD 1,200, pago total USD 2,300 o saldo USD 1,200; con el código EARLY500 la seña queda en USD 700 y el pago total en USD 1,800, de 1 a 10 viajeros).
 3. Stripe vuelve a `thanks.html` y avisa a Klaviyo ("Successfully Paid").
 4. Klaviyo manda el mail que corresponde (flows "EDEN Web 2027").
 
