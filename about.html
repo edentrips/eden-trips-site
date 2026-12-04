@@ -71,6 +71,15 @@
   .cards{ grid-template-columns:1fr; gap:36px; }
   #pursuit,#next{ padding-left:var(--px); padding-right:var(--px); }
 }
+@media(max-width:640px){
+  #hero .stage-bg{ background-position:13% 40%; }
+  #pursuit .btn{ margin:32px 0 0; }
+  .nx-collage{ display:block; position:relative; aspect-ratio:1.05/1; }
+  .nx-ph{ position:absolute; aspect-ratio:auto; box-shadow:0 14px 30px rgba(0,0,0,0.28); }
+  .nx-1{ width:44%; height:52%; left:0; top:0; z-index:2; }
+  .nx-2{ width:70%; height:62%; right:0; top:16%; left:auto; grid-column:auto; z-index:1; order:0; }
+  .nx-3{ width:38%; height:36%; left:12%; bottom:0; top:auto; z-index:3; }
+}
 
 /* ---- WHO WE ARE (founders) - borrador: solo se ve en la vista previa (dev--) hasta cargar fotos y textos ---- */
 #team{ background:#0d0d0d; border-top:1px solid rgba(255,255,255,0.14); padding:84px var(--px); }
