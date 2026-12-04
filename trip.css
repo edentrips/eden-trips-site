@@ -273,3 +273,23 @@
   .t-week .day p{ font-size:15px; line-height:1.55; }
 }
 @media(max-width:900px){ .t-week .day{ padding:14px 0; gap:4px; } }
+
+/* MOBILE: schedule de la semana, mas compacto */
+@media(max-width:640px){
+  .t-week.tsec{ padding-top:44px; padding-bottom:44px; }
+  .t-week h2{ font-size:30px; line-height:1.1; }
+  .t-week .week-meals{ font-size:14.5px; line-height:1.5; margin-top:10px; }
+  .week-rhythm{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:16px; }
+  .week-rhythm > div{ padding:9px 8px; flex:none; border-right:1px solid rgba(255,255,255,0.14); border-bottom:1px solid rgba(255,255,255,0.14); gap:2px; }
+  .week-rhythm > div:nth-child(3n){ border-right:none; }
+  .week-rhythm > div:nth-child(4){ grid-column:span 2; border-right:1px solid rgba(255,255,255,0.14); }
+  .week-rhythm > div:nth-child(n+4){ border-bottom:none; }
+  .week-rhythm b{ font-size:10.5px; }
+  .week-rhythm span{ font-size:12.5px; line-height:1.25; }
+  .t-week .days{ margin-top:18px; }
+  .t-week .day{ padding:10px 0; gap:1px; }
+  .t-week .day .n{ font-size:11px; padding-top:0; }
+  .t-week .day h3{ font-size:16.5px; line-height:1.2; }
+  .t-week .day p{ font-size:13.5px; line-height:1.45; }
+  .t-week .t-fine{ font-size:11px; line-height:1.5; margin-top:14px; }
+}
