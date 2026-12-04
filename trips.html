@@ -193,6 +193,7 @@
 @media(prefers-reduced-motion:reduce){ .spin svg,.spin img{ animation:none; } }
 #hero .spin{ position:absolute; right:40px; top:120px; z-index:12; }
 .why-wrap > h2{ display:flex; align-items:center; gap:28px; }
+@media(min-width:1001px){ .why-wrap > h2{ justify-content:space-between; } .why-wrap > h2 .spin{ order:2; } }
 @media(max-width:1000px){ #hero .spin{ display:none; } }
 </style>
 <link rel="icon" type="image/png" href="img/badge-eden.png">
