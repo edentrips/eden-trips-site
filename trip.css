@@ -16,7 +16,7 @@
 .tp-p{ font-family:var(--flex); font-size:15.5px; line-height:1.75; color:#fff; max-width:534px; margin-top:26px; }
 .tp-left .btn{ margin-top:38px; }
 
-.inc-card{ background:var(--brown); border:var(--line); padding:34px 32px; }
+.inc-card{ background:var(--brown); border:var(--line); border-radius:8px; padding:34px 32px; }
 .inc-card h3{ font-family:var(--mono); font-size:18px; font-weight:400; color:var(--lime); }
 .inc-list{ display:grid; grid-template-columns:1fr 1fr; gap:13px 26px; list-style:none; margin-top:28px; }
 .inc-list li{ font-family:var(--mono); font-size:14px; color:#fff; display:flex; gap:10px; align-items:flex-start; }
