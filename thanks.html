@@ -98,13 +98,13 @@
 /* Mide la compra una sola vez por reserva. Los datos vienen del formulario de Book Your Place (sessionStorage). */
 (function(){
   var b=null; try{ b=JSON.parse(sessionStorage.getItem('eden_booking')||'null'); }catch(e){}
-  var PRICES={ deposit:500, full:2400 };
+  var PRICES={ deposit:1200, full:2300 };   /* respaldo si la reserva no trae el monto */
   if(b && b.ref){
     document.getElementById('tyRef').textContent='Booking ref · '+b.ref;
     if(b.plan==='full') document.getElementById('tyBalance').style.display='none';
     var key='eden_purchase_'+b.ref, done=false; try{ done=!!localStorage.getItem(key); }catch(e){}
     if(!done){
-      var value=(PRICES[b.plan]||0)*(b.n||1);
+      var value=b.value||(PRICES[b.plan]||0)*(b.n||1);
       function fire(){
         if(window.fbq) fbq('track','Purchase',{ value:value, currency:'USD', num_items:b.n, content_name:'Itamambuca April 2027 - '+b.plan });
         if(window.gtag) gtag('event','purchase',{ transaction_id:b.ref, value:value, currency:'USD', items:[{ item_name:'Itamambuca April 2027 - '+b.plan, quantity:b.n }] });

@@ -16,27 +16,32 @@ window.EDEN_TRIPS = {
     duration: '7 days · 6 nights',
     location: 'Itamambuca, São Paulo, Brazil',
     maxTravelers: 15,
-    prices: { deposit: 500, full: 2400, payInFull: 2300 },   /* USD por persona. full = precio del viaje (base del saldo); payInFull = lo que paga quien abona todo junto (USD 100 off) */
+    prices: { deposit: 1200, full: 2400, payInFull: 2300 },   /* USD por persona. deposit = seña 50%; full = precio del viaje (base del saldo); payInFull = pago completo con USD 100 off */
+    /* códigos de descuento: cada uno guarda sus links de Stripe cifrados con el propio código (solo se abren escribiendo el código correcto).
+       Para cortar un código: desactivar sus links en Stripe y sacarlo de esta lista. Se generan con /home/claude/w/promo.mjs */
+    promoVault: [
+      {"s":"Ak6Yk+EyL9VprfZwuhya0A==","i":"yKF0lkKvjvz1kw/G","c":"5qEc3D8Kcb6i22r6NURStwx4kSK6xUup+AoUJjuw8Z0GZK4R1dhfWYFOm1FNrqCjCtzuUFUxskqZdf5MY9W5Q9Iu3XnJPUDwkIl26owFeO19KkgamTlkET7LpGb9QrbsAYwi6j4BD4mv3G/ueaGmq+NBtAeUmFvFBVuZ3T2aYMcT5Gb/HZvPrYiOib23LCfk94z6tz4Zt4n7p5CWYo6C4cnZBx/MCmj8Wpdjc64JEY0CR6ayIYhZ1vSE+TA8McJNWZtiR/pG5lZAypZy0Y1hgZv08zu6aAJ6/6lPTy79p7ZcgIJyocaD0j8I0iurHWlK3T88htnr9bzXyXuaOfprfZbPmosmqPPnn47He69DX9Qyprb5MsKobCcLwt5jvw2bm6/0O8LlzdKlGJd1k0TjwcT7Kl/suHu8tmW5mMT06lcZ4pQ0JQkSK/CDmcK00qGpZnESt5P3LuMfn3G5/IFUszwkyWgwtMP8sEnjBGA13yNtXrTKK8X+ZXPnA6T2hTQPaIie0RIFVP0BcXunzNrcjmS2Z7EUrLN4Ka71knWAGbau/UNCezYnEHW/SeVHnE78pSvpa8MrGkZthYFmj/9t8X2RVa6ov8yIxi8db3EFW+Qpr8YwCjJ0N/pu9qKAIrSJbSBbZvnuhUyi0ztWzirsJ7nL3l1hN0j8RXX4lBDsnyI952M+v64mI2QsZNar05iTfBjTCUdz9sbFOeUauM7k1pngEzPcXlDmU7xXgmEZ2wYP6YBNCHVy2fTXdoIVnqNnWUrwYczLGaYnaKpbRwW+nShVk4DmZjfMaIDf4JTDbFEjD6Vd+JCa0ekudBMyfnNAJFAXdrcprzEykX6gxdecZCWcAeNU/jTbQbjQL8ZCywYab9cHy8DOLynPnWaPlpSUas0++bI="}   /* EARLY500: USD 500 off por persona, 1-10 viajeros, seña USD 700 o pago total USD 1,800 */
+    ],
     balanceNote: 'Balance due 60 days before departure.',
     /* Un link de Stripe por cantidad de viajeros (la cantidad ya no se cambia en Stripe).
        Codigo = https://buy.stripe.com/<codigo> */
     stripe: {
-      deposit: {
-        1: '6oU9AT0k38pKci2fwVa3u04',
-        2: '28E4gz3wfdK495Q70pa3u08',
-        3: 'eVqdR98Qz8pK95QesRa3u09',
-        4: '4gMaEX5En49u2Hs0C1a3u0a',
-        5: 'bJe9AT9UD7lG5TE4Sha3u0b',
-        6: 'cNi7sL1o7bBWeqa0C1a3u0c',
-        7: '8x27sL2sb21m95Q98xa3u0d',
-        8: 'cNi28rfeXcG02Hs2K9a3u0e',
-        9: '9B628r1o749u2Hs98xa3u0f',
-        10: '00w7sLfeX35qa9UfwVa3u0g',
-        11: '00wfZhd6PfScci298xa3u0h',
-        12: 'cNieVdfeX6hCci20C1a3u0i',
-        13: '3cI4gz5En6hCgyi84ta3u0j',
-        14: '4gM6oHfeX35qa9UbgFa3u0k',
-        15: '14A9ATd6PeO8gyi3Oda3u0l'
+      deposit: {   /* seña 50% USD 1,200 (price_1UijrpEKGN13DeGrEuZyPggV) */
+        1: '9B65kDgj1bBW3Lw1G5a3u0P',
+        2: '00w8wP9UDgWg4PA0C1a3u0Q',
+        3: '4gM8wP8QzcG0fuegAZa3u0R',
+        4: '6oUdR9aYHbBWbdY0C1a3u0S',
+        5: '28E3cv3wfgWg95QesRa3u0T',
+        6: '4gMbJ1c2L9tO81M84ta3u0U',
+        7: '8x26oH9UD8pK3Lw3Oda3u0V',
+        8: 'eVq5kD5EnaxSa9U2K9a3u0W',
+        9: '7sY8wPaYH7lGdm6esRa3u0X',
+        10: 'eVq3cvfeXdK4gyi3Oda3u0Y',
+        11: '4gMfZh6IreO8gyi70pa3u0Z',
+        12: '14A4gzc2L7lG4PAgAZa3u10',
+        13: '5kQ5kDd6P8pKa9UgAZa3u11',
+        14: '6oUcN5aYHeO895Q2K9a3u12',
+        15: '28EfZh3wf5dy95QgAZa3u13'
       },
       full: {   /* pago completo con USD 100 off (precio Stripe price_1UhgXxEKGN13DeGrQKmnNpsS) */
         1: '3cIfZhfeX5dy1Do70pa3u0A',

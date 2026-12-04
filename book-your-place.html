@@ -59,6 +59,22 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
 .multi-note{ display:none; margin-top:16px; font-family:var(--mono); font-size:12.5px; line-height:1.6; color:rgba(255,255,255,0.85); background:rgba(201,226,57,0.08); border:1px solid rgba(201,226,57,0.35); border-radius:6px; padding:12px 14px; }
 .multi-note.on{ display:block; }
 
+/* código de descuento (se valida en la página, sin casilla de cupón en Stripe) */
+.promo{ margin-top:22px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.15); }
+.promo .k{ display:block; font-family:var(--mono); font-size:13px; color:#fff; margin-bottom:10px; }
+.promo-f{ display:flex; gap:10px; }
+.promo-f input{ flex:1; min-width:0; height:48px; padding:0 14px; background:rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.35); border-radius:6px; color:#fff; font-family:var(--mono); font-size:15px; letter-spacing:0.08em; text-transform:uppercase; }
+.promo-f input::placeholder{ text-transform:none; letter-spacing:0; color:rgba(255,255,255,0.4); }
+.promo-f input:focus{ outline:none; border-color:var(--lime); }
+.promo-f button{ height:48px; padding:0 22px; border-radius:6px; border:1.5px solid var(--lime); background:transparent; color:var(--lime); font-family:var(--mono); font-size:13px; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; }
+.promo-f button:hover{ background:rgba(201,226,57,0.12); }
+.promo.ok .promo-f input{ border-color:var(--lime); }
+.promo-msg{ font-family:var(--mono); font-size:12.5px; line-height:1.6; margin-top:10px; min-height:1em; color:rgba(255,255,255,0.75); }
+.promo-msg.ok{ color:var(--lime); }
+.promo-msg.err{ color:#ff9b8a; }
+.sum-row.disc .v{ color:var(--lime); }
+.pay .amt .was[hidden], .sum-row[hidden]{ display:none; }
+
 /* campos */
 .bk-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px 20px; margin-top:20px; }
 .bk-grid .full{ grid-column:1 / -1; }
@@ -159,13 +175,13 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
         <button type="button" class="pay on" data-plan="deposit" aria-pressed="true">
           <span class="radio"></span>
           <div class="lbl">Reserve with a deposit</div>
-          <div class="amt"><span data-price="deposit">USD 500</span> <small>/ person today</small></div>
-          <div class="txt" data-deptxt>Trip total USD 2,400 per person. Pay USD 500 today and the remaining USD 1,900 later, due 60 days before departure.</div>
+          <div class="amt"><s class="was" id="depWas" hidden></s><span id="depAmt">USD 1,200</span> <small>/ person today</small></div>
+          <div class="txt" data-deptxt>Trip total USD 2,400 per person. Pay 50% (USD 1,200) today and the remaining USD 1,200 later, due 60 days before departure.</div>
         </button>
         <button type="button" class="pay" data-plan="full" aria-pressed="false">
           <span class="radio"></span>
           <div class="lbl">Pay in full</div>
-          <div class="amt"><s class="was" data-price="full">USD 2,400</s> <span data-price="payInFull">USD 2,300</span> <small>/ person</small></div>
+          <div class="amt"><s class="was" data-price="full">USD 2,400</s> <span id="fullAmt">USD 2,300</span> <small>/ person</small></div>
           <div class="txt"><span class="save" data-save>Save USD 100 per person paying now.</span> Everything paid upfront, no follow-up payments.</div>
         </button>
       </div>
@@ -178,6 +194,11 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
         </div>
       </div>
       <div class="multi-note" id="multiNote">Booking for more than one person? Just fill in your details as the main contact. We'll email you after booking to collect the details of the rest of your group.</div>
+      <div class="promo" id="promoBox">
+        <label class="k" for="promoIn">Have a code?</label>
+        <div class="promo-f"><input id="promoIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter your code" aria-describedby="promoMsg"><button type="button" id="promoBtn">Apply</button></div>
+        <div class="promo-msg" id="promoMsg" aria-live="polite"></div>
+      </div>
     </div>
 
     <!-- 2. DATOS -->
@@ -233,8 +254,9 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
           <div class="sum-row"><span class="k">Duration</span><span class="v" id="sumDur"></span></div>
           <div class="sum-row"><span class="k">Travelers</span><span class="v" id="sumN">1</span></div>
           <div class="sum-row"><span class="k">Payment</span><span class="v" id="sumPlan">Deposit</span></div>
+          <div class="sum-row disc" id="sumDiscRow" hidden><span class="k" id="sumDiscK">Code</span><span class="v" id="sumDisc"></span></div>
         </div>
-        <div class="sum-total"><span class="k">Due today</span><span class="v" id="sumToday">USD 500</span></div>
+        <div class="sum-total"><span class="k">Due today</span><span class="v" id="sumToday">USD 1,200</span></div>
         <div class="sum-later" id="sumLater"></div>
         <ul class="sum-checks" id="sumChecks"></ul>
         <div class="sum-guar" id="sumGuar"></div>
@@ -246,7 +268,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
 
 <!-- Netlify Forms: declaración estática del formulario de reservas (no se ve) -->
 <form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden style="display:none !important;">
-  <input name="booking_ref"><input name="trip"><input name="plan"><input name="travelers">
+  <input name="booking_ref"><input name="trip"><input name="plan"><input name="travelers"><input name="promo_code">
   <input name="lead_name"><input name="lead_email"><input name="lead_phone">
   <textarea name="passengers"></textarea><input name="how_found"><input name="group">
   <textarea name="special_requirements"></textarea><input name="terms"><input name="newsletter"><input name="bot-field">
@@ -294,13 +316,45 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
   $('sumChecks').innerHTML = T.highlights.map(function(h){ return '<li>'+h+'</li>'; }).join('');
   [].forEach.call(document.querySelectorAll('[data-price]'),function(el){ el.textContent = money(T.prices[el.dataset.price]); });
   [].forEach.call(document.querySelectorAll('[data-balance]'),function(el){ el.textContent = T.balanceNote; });
-  [].forEach.call(document.querySelectorAll('[data-deptxt]'),function(el){ el.textContent = 'Trip total '+money(T.prices.full)+' per person. Pay '+money(T.prices.deposit)+' today and the remaining '+money(T.prices.full-T.prices.deposit)+' later, due 60 days before departure.'; });
 
-  function today(p){ return p==='full' ? (T.prices.payInFull||T.prices.full) : T.prices[p]; }
+  /* código de descuento: los links con descuento están cifrados con el propio código (trips-data.js, promoVault) */
+  var promo=null;   /* {code, off, max, deposit:{n:link}, full:{n:link}} cuando el código es válido */
+  function b64(t){ return Uint8Array.from(atob(t),function(ch){ return ch.charCodeAt(0); }); }
+  function unlock(code){
+    var vault=T.promoVault||[], enc=new TextEncoder(), i=0;
+    if(!window.crypto||!crypto.subtle||!code) return Promise.resolve(null);
+    function next(){
+      if(i>=vault.length) return Promise.resolve(null);
+      var v=vault[i++];
+      return crypto.subtle.importKey('raw',enc.encode(code),'PBKDF2',false,['deriveKey'])
+        .then(function(k){ return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(v.s),iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']); })
+        .then(function(k){ return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(v.i)},k,b64(v.c)); })
+        .then(function(buf){ return JSON.parse(new TextDecoder().decode(buf)); })
+        .catch(next);
+    }
+    return next();
+  }
+  function promoOn(){ return !!promo && n<=promo.max; }
+  function base(p){ return p==='full' ? (T.prices.payInFull||T.prices.full) : T.prices.deposit; }
+  function today(p){ return base(p)-(promoOn()?promo.off:0); }
   var off=T.prices.full-(T.prices.payInFull||T.prices.full);
-  [].forEach.call(document.querySelectorAll('[data-save]'),function(el){ el.textContent='Save '+money(off)+' per person paying now.'; el.style.display=off>0?'':'none'; });
-  if(!(off>0)) [].forEach.call(document.querySelectorAll('.was'),function(el){ el.style.display='none'; });
+
   function update(){
+    var on=promoOn();
+    $('depAmt').textContent=money(today('deposit'));
+    $('depWas').textContent=money(T.prices.deposit); $('depWas').hidden=!on;
+    $('fullAmt').textContent=money(today('full'));
+    [].forEach.call(document.querySelectorAll('.was[data-price=full]'),function(el){ el.style.display=(off>0||on)?'':'none'; });
+    var save=T.prices.full-today('full');
+    [].forEach.call(document.querySelectorAll('[data-save]'),function(el){ el.textContent='Save '+money(save)+' per person paying now.'; el.style.display=save>0?'':'none'; });
+    var tot=T.prices.full-(on?promo.off:0), bal=T.prices.full-T.prices.deposit;
+    [].forEach.call(document.querySelectorAll('[data-deptxt]'),function(el){ el.textContent = 'Trip total '+money(tot)+' per person'+(on?' with '+promo.code:'')+'. Pay '+money(today('deposit'))+' today and the remaining '+money(bal)+' later, due 60 days before departure.'; });
+    $('sumDiscRow').hidden=!on;
+    if(on){ $('sumDiscK').textContent=promo.code; $('sumDisc').textContent='- '+money(promo.off*n); }
+    if(promo){
+      $('promoMsg').className='promo-msg '+(on?'ok':'err');
+      $('promoMsg').textContent= on ? promo.code+' applied: '+money(promo.off)+' off per person.' : promo.code+' covers up to '+promo.max+' travelers. For bigger groups, write us at info@eden-trips.com for a group code.';
+    }
     $('qty').textContent = n;
     $('qminus').disabled = n<=1; $('qplus').disabled = n>=T.maxTravelers;
     $('multiNote').classList.toggle('on', n>1);
@@ -314,6 +368,23 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
   $('qminus').addEventListener('click',function(){ n=Math.max(1,n-1); update(); });
   [].forEach.call(document.querySelectorAll('button.pay'),function(b){ b.addEventListener('click',function(){ plan=b.dataset.plan; update(); }); });
   update();
+
+  var busy=false;
+  function applyCode(){
+    var code=$('promoIn').value.trim().toUpperCase(), msg=$('promoMsg');
+    if(busy) return;
+    if(!code){ promo=null; $('promoBox').classList.remove('ok'); msg.className='promo-msg'; msg.textContent=''; update(); return; }
+    busy=true; msg.className='promo-msg'; msg.textContent='Checking…';
+    unlock(code).then(function(p){
+      busy=false; promo=p;   /* un solo código por reserva: el nuevo reemplaza al anterior, no se acumulan */
+      $('promoBox').classList.toggle('ok',!!p);
+      if(!p){ msg.className='promo-msg err'; msg.textContent="That code isn't valid. Check it and try again."; }
+      update();
+    });
+  }
+  $('promoBtn').addEventListener('click',applyCode);
+  $('promoIn').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); applyCode(); } });
+  if(params.get('code')){ $('promoIn').value=params.get('code').toUpperCase(); applyCode(); }
 
   /* fecha de nacimiento: MM/DD/YYYY, las barras se ponen solas y se borra todo de corrido */
   $('p1_dob').addEventListener('input',function(e){
@@ -332,21 +403,22 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
     e.preventDefault();
     if(!form.checkValidity()){ form.reportValidity(); status.textContent='Please complete the highlighted fields.'; return; }
     var r=ref();
-    var planLabel = plan==='deposit' ? 'Deposit USD '+T.prices.deposit.toLocaleString('en-US') : 'Full payment USD '+today('full').toLocaleString('en-US');
+    var pc=promoOn()?promo.code:'';
+    var planLabel = (plan==='deposit' ? 'Deposit USD ' : 'Full payment USD ')+today(plan).toLocaleString('en-US')+(pc?' ('+pc+')':'');
     var lead='Main contact: '+val('p1_first')+' '+val('p1_last')+' | DOB '+val('p1_dob')+' | '+val('p1_state')+', '+val('p1_country')+' | '+val('p1_email')+' | '+val('p1_phone');
     if(n>1) lead+='\n+'+(n-1)+' more traveler'+(n>2?'s':'')+': details to be collected by email';
     var data={
-      'form-name':'booking', booking_ref:r, trip:T.klaviyoName, plan:planLabel,
+      'form-name':'booking', booking_ref:r, trip:T.klaviyoName, plan:planLabel, promo_code:pc,
       travelers:String(n), lead_name:val('p1_first')+' '+val('p1_last'), lead_email:val('p1_email'), lead_phone:val('p1_phone'),
       passengers:lead, how_found:val('howFound'), group:val('groupName'), special_requirements:val('specialReq'),
       terms:$('terms').checked?'yes':'no', newsletter:$('newsletter').checked?'yes':'no',
       'bot-field':form.querySelector('[name=bot-field]').value
     };
-    try{ sessionStorage.setItem('eden_booking',JSON.stringify({ref:r,plan:plan,n:n,email:data.lead_email,trip:ID})); }catch(err){}
+    try{ sessionStorage.setItem('eden_booking',JSON.stringify({ref:r,plan:plan,n:n,email:data.lead_email,trip:ID,value:today(plan)*n,code:pc})); }catch(err){}
     var btn=$('toPay'); btn.disabled=true; status.textContent='Saving your details…';
 
     function goPay(){
-      var codes=T.stripe[plan]||{}, code=typeof codes==='string'?null:codes[n];
+      var codes=(pc?promo[plan]:T.stripe[plan])||{}, code=typeof codes==='string'?null:codes[n];
       var link=typeof codes==='string'?codes:(code?'https://buy.stripe.com/'+code:null);
       if(!link){ btn.disabled=false; status.textContent='Details saved (ref '+r+'). Payment link not connected yet.'; return; }
       location.href=link+(link.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(r)+'&prefilled_email='+encodeURIComponent(data.lead_email);
@@ -355,7 +427,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
     var value=today(plan)*n;
     try{
       if(window.EDEN){
-        EDEN.event('Booking Form Submitted', data.lead_email, { booking_ref:r, trip:T.klaviyoName, plan:planLabel, travelers:n, value_today:value,
+        EDEN.event('Booking Form Submitted', data.lead_email, { booking_ref:r, trip:T.klaviyoName, plan:planLabel, travelers:n, value_today:value, promo_code:pc,
           how_found:data.how_found, phone:data.lead_phone, group:data.group }, value,
           { first_name:val('p1_first'), last_name:val('p1_last') }).catch(function(){});
         if(data.newsletter==='yes') EDEN.subscribe(data.lead_email, EDEN.LISTS.newsletter, 'Booking form', { first_name:val('p1_first'), last_name:val('p1_last') }).catch(function(){});
