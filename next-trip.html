@@ -258,5 +258,6 @@ function go(d){var i=(idx()+d+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:'sm
 w.querySelector('.prev').onclick=function(){go(-1)};w.querySelector('.next').onclick=function(){go(1)};
 t.addEventListener('scroll',function(){c.textContent=idx()+1;},{passive:true});})();
 </script>
+<script src="popup.js" defer></script>
 </body>
 </html>
