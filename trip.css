@@ -347,3 +347,4 @@
   .rev-layout .rev-vid .vsl{ aspect-ratio:auto; flex:1; min-height:0; }
 }
 @media(min-width:901px){ .rev-layout .rev-vid .vsl .poster{ background-position:center 12%; } }
+@media(min-width:901px){ .rev-layout .rev-vid .vsl .play{ top:80%; } }
