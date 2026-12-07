@@ -311,3 +311,19 @@
   .t-week .day p{ font-size:12px; line-height:1.4; }
   .t-week .t-fine{ font-size:10px; margin-top:10px; }
 }
+
+/* Video testimonials (Aaron, Sierra) */
+.rev-vids{ display:grid; grid-template-columns:repeat(2,minmax(0,300px)); gap:16px; justify-content:center; margin-top:34px; }
+.rev-vid{ margin:0; display:flex; flex-direction:column; gap:10px; }
+.rev-vid .vsl{ aspect-ratio:9/16; border-radius:8px; }
+.rev-vid .vsl .play{ width:64px; height:64px; }
+.rev-vid .vsl .play svg{ width:22px; height:22px; margin-left:4px; }
+.rev-vid .vsl video{ object-fit:cover; }
+.rev-vid figcaption{ font-family:var(--mono); font-size:13px; color:#fff; }
+.rev-vid figcaption span{ color:rgba(255,255,255,0.65); }
+@media(max-width:640px){
+  .rev-vids{ gap:10px; margin-top:24px; }
+  .rev-vid .vsl .play{ width:46px; height:46px; }
+  .rev-vid .vsl .play svg{ width:16px; height:16px; margin-left:3px; }
+  .rev-vid figcaption{ font-size:11px; }
+}
