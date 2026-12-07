@@ -327,3 +327,11 @@
   .rev-vid .vsl .play svg{ width:16px; height:16px; margin-left:3px; }
   .rev-vid figcaption{ font-size:11px; }
 }
+
+/* Desktop: reviews apilados a la izquierda, videos a la derecha */
+@media(min-width:901px){
+  .rev-layout{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:24px; align-items:stretch; margin-top:34px; }
+  .rev-layout .rev-grid{ order:1; grid-template-columns:1fr; margin-top:0; gap:14px; grid-auto-rows:1fr; }
+  .rev-layout .rev-vids{ order:2; margin-top:0; grid-template-columns:repeat(2,240px); justify-content:end; }
+  .rev-layout .rev{ justify-content:center; padding:22px 26px; }
+}
