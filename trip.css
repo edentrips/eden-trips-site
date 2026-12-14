@@ -348,3 +348,16 @@
 }
 @media(min-width:901px){ .rev-layout .rev-vid .vsl .poster{ background-position:center 12%; } }
 @media(min-width:901px){ .rev-layout .rev-vid .vsl .play{ top:80%; } }
+
+/* Precio visible desde el arranque en mobile: en el hero y en la barra fija */
+.hero-price,.bb-price{ display:none; }
+@media(max-width:700px){
+  .hero-price,.bb-price{ display:flex; flex-direction:column; }
+  .hero-price{ gap:4px; margin-bottom:4px; text-shadow:0 1px 14px rgba(0,0,0,0.55); }
+  .hero-price b{ font-family:var(--disp); font-size:30px; font-weight:700; line-height:1.05; color:#fff; }
+  .hero-price span{ font-family:var(--mono); font-size:13px; color:#fff; }
+  .bb-price{ gap:1px; white-space:nowrap; }
+  .bb-price b{ font-family:var(--disp); font-size:17px; font-weight:700; color:#fff; }
+  .bb-price span{ font-family:var(--mono); font-size:12px; color:rgba(255,255,255,0.7); }
+  .bb-in .btn{ width:auto; flex-shrink:0; }
+}
