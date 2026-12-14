@@ -81,7 +81,7 @@
   .nx-3{ width:38%; height:36%; left:12%; bottom:0; top:auto; z-index:3; }
 }
 
-/* ---- WHO WE ARE (founders) - borrador: solo se ve en la vista previa (dev--) hasta cargar fotos y textos ---- */
+/* ---- WHO WE ARE (founders) ---- */
 #team{ background:#0d0d0d; border-top:1px solid rgba(255,255,255,0.14); padding:84px var(--px); }
 #team .tm-head{ max-width:1000px; }
 #team h2{ font-family:var(--disp); font-size:clamp(40px,4.8vw,70px); font-weight:400; color:#fff; line-height:1.02; margin-top:14px; }
@@ -111,12 +111,12 @@
   <div class="stage-bg"></div>
   <div class="stage-veil"></div>
   <nav>
-    <a class="logo" href="index.html" aria-label="Eden Trips"><img src="img/logo-eden.png" alt="EDEN"></a>
+    <a aria-label='Eden Trips' class='logo' href='/'><img src="img/logo-eden.png" alt="EDEN"></a>
     <div class="navlinks" id="navlinks">
-      <a href="index.html">HOME</a>
-      <a href="about.html">ABOUT US</a>
-      <a href="trips.html">OUR TRIPS</a>
-      <a href="next-trip.html">NEXT TRIP</a>
+      <a href='/'>HOME</a>
+      <a href='/about'>ABOUT US</a>
+      <a href='/trips'>OUR TRIPS</a>
+      <a href='/next-trip'>NEXT TRIP</a>
     </div>
     <button class="navtoggle" id="navtoggle" aria-label="Menu">☰</button>
   </nav>
@@ -158,14 +158,12 @@
       </div>
     </div>
 
-    <a href="trips.html" class="btn btn-lime btn-sm rv d2 in">Check All Our Trips</a>
+    <a class='btn btn-lime btn-sm rv d2 in' href='/trips'>Check All Our Trips</a>
   </div>
 </section>
 
-<!-- WHO WE ARE (borrador) -->
-<!-- Para publicarlo: subir las fotos a img/team/ (tomas.jpg, agustin.jpg, crew-1.jpg, crew-2.jpg, crew-3.jpg),
-     reemplazar los textos entre [corchetes] y borrar el atributo data-draft de la seccion. -->
-<section id="team" data-draft hidden>
+<!-- WHO WE ARE -->
+<section id="team">
   <div class="tm-head">
     <div class="pu-kick">WHO WE ARE</div>
     <h2>Two friends, <b>one obsession.</b></h2>
@@ -203,7 +201,7 @@
       <div class="nx-kick rv in">BRAZIL · APRIL 2027</div>
       <h2 class="rv in">Next<br>Encounter</h2>
       <p class="nx-p rv d1 in">Seven days in one of Brazil's last untouched coastlines. Surf, jungle, ocean, and the kind of people who chose this over anything else. Itamambuca is calling - and spots are limited.</p>
-      <a href="next-trip.html" class="btn btn-lime btn-sm rv d2 in">See the full experience</a>
+      <a class='btn btn-lime btn-sm rv d2 in' href='/next-trip'>See the full experience</a>
     </div>
     <div class="nx-collage">
       <div class="nx-ph nx-1 rv in"><img src="img/about-brown-1.jpg" alt="Traveler standing on rocks by the ocean"></div>
@@ -228,16 +226,12 @@
   </div>
   <div class="f-bar">
     <span>© 2026 Eden Trips LLC. All rights reserved.</span>
-    <span class="r"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-conditions.html">Terms &amp; Conditions</a></span>
+    <span class="r"><a href='/privacy-policy'>Privacy Policy</a><a href='/terms-conditions'>Terms &amp; Conditions</a></span>
   </div>
 </footer>
 
 <script src="site.js"></script>
 <script src="gallery.js"></script>
-<script>
-/* Secciones en borrador (data-draft): se muestran solo en la vista previa, nunca en eden-trips.com */
-if(/^dev--/.test(location.hostname)||location.protocol==='file:'){ document.querySelectorAll('[data-draft]').forEach(function(el){ el.hidden=false; }); }
-</script>
 <script src="popup.js" defer></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /thanks.html
 Disallow: /_trip-template.html
+Disallow: /guide/
 
 Sitemap: https://eden-trips.com/sitemap.xml

@@ -146,16 +146,16 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
 <body>
 
 <nav class="byp-nav">
-  <a class="logo" href="index.html" aria-label="Eden Trips"><img src="img/logo-eden.png" alt="EDEN"></a>
+  <a aria-label='Eden Trips' class='logo' href='/'><img src="img/logo-eden.png" alt="EDEN"></a>
   <div class="navlinks" id="navlinks">
-    <a href="index.html">HOME</a>
-    <a href="about.html">ABOUT US</a>
-    <a href="trips.html">OUR TRIPS</a>
-    <a href="next-trip.html">NEXT TRIP</a>
+    <a href='/'>HOME</a>
+    <a href='/about'>ABOUT US</a>
+    <a href='/trips'>OUR TRIPS</a>
+    <a href='/next-trip'>NEXT TRIP</a>
   </div>
   <button class="navtoggle" id="navtoggle" aria-label="Menu">☰</button>
 </nav>
-<a class="co-back" id="backTrip" href="next-trip.html">← Back to trip details</a>
+<a class='co-back' href='/next-trip' id='backTrip'>← Back to trip details</a>
 
 <div class="co">
   <!-- ---------- FORMULARIO ---------- -->
@@ -229,7 +229,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
       </div>
 
       <div class="bk-checks">
-        <label class="chk"><input type="checkbox" id="terms" name="terms" required> <span>I accept the <a href="terms-conditions.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>, including the cancellation policy and the arbitration agreement, on behalf of everyone in this booking.</span></label>
+        <label class="chk"><input type="checkbox" id="terms" name="terms" required> <span>I accept the <a href='/terms-conditions' rel='noopener' target='_blank'>Terms &amp; Conditions</a>, including the cancellation policy and the arbitration agreement, on behalf of everyone in this booking.</span></label>
         <label class="chk"><input type="checkbox" id="newsletter" name="newsletter" checked> <span>Send me trip news and future dates from EDEN.</span></label>
       </div>
       <input class="bk-hp" type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -238,7 +238,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
       <div class="pay-trust"><span>🔒 Secure payment with Stripe</span><span>Card · Apple Pay · Google Pay · US bank account</span></div>
       <p class="pay-ach">Paying with a US bank account (ACH) has lower fees. Bank payments can take up to 4 business days to confirm - we'll email you as soon as yours clears.</p>
       <div class="bk-status" id="bkStatus" role="status" aria-live="polite"></div>
-      <p class="policy">Cancellation: 90+ days before departure, only the deposit is kept. 60-89 days: 25% of the total. 30-59 days: 50%. 15-29 days: 75%. 14 days or less: no refund. Full policy in our <a href="terms-conditions.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</p>
+      <p class="policy">Cancellation: 30 days or more before departure, we keep only the deposit and refund anything else you've paid. 15-29 days: 75% of the trip price. 14 days or less: no refund. Full policy in our <a href='/terms-conditions' rel='noopener' target='_blank'>Terms &amp; Conditions</a>.</p>
     </div>
   </form>
 
@@ -267,7 +267,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
 </div>
 
 <!-- Netlify Forms: declaración estática del formulario de reservas (no se ve) -->
-<form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden style="display:none !important;">
+<form hidden method='post' name='booking' style='display:none !important;'><input type='hidden' name='form-name' value='booking' />
   <input name="booking_ref"><input name="trip"><input name="plan"><input name="travelers"><input name="promo_code">
   <input name="lead_name"><input name="lead_email"><input name="lead_phone">
   <textarea name="passengers"></textarea><input name="how_found"><input name="group">
@@ -289,7 +289,7 @@ button.pay.on{ border:2px solid var(--lime); background:rgba(201,226,57,0.06); p
   </div>
   <div class="f-bar">
     <span>© 2026 Eden Trips LLC. All rights reserved.</span>
-    <span class="r"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-conditions.html">Terms &amp; Conditions</a></span>
+    <span class="r"><a href='/privacy-policy'>Privacy Policy</a><a href='/terms-conditions'>Terms &amp; Conditions</a></span>
   </div>
 </footer>
 
